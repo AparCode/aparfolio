@@ -61,9 +61,9 @@ const PROJECTS = [
     "cats": [
       "apps"
     ],
-    "context": "Hackathon prototype",
-    "summary": "A place for creators to share their work. I co-built the hackathon prototype and refined the demo.",
-    "description": "Artsonna started with an idea: help creators build a portfolio and find a community. My teammate and I turned that idea into a live hackathon prototype using Base44. I worked on refining the product experience as we developed the concept into a usable demo.",
+    "context": "Team of 4 · August 2026 – present",
+    "summary": "A collaborative creative-platform prototype for portfolios, collaboration, and creator discovery. Selected for the NYU Leslie Startup Bootcamp.",
+    "description": "Artsonna is a creative-platform prototype I’m working on with a four-person team. We’re exploring how creators can share portfolios, find collaborators, and discover each other’s work. I use Base44 and prompt engineering to help iterate the product experience. The project brings together my interests in creative technology and entrepreneurship, and was selected for the NYU Leslie Startup Bootcamp.",
     "skills": [
       "Base44",
       "Prompt Engineering",
@@ -73,6 +73,47 @@ const PROJECTS = [
     "media": [],
     "demo": "https://artsonna.base44.app/",
     "repo": "https://github.com/Likhithaa-Guntaka/artsonna",
+    "metrics": [],
+    "date": "August 2026 – present",
+    "contributions": [
+      "Collaborated with a four-person team on the creative-platform prototype.",
+      "Used Base44 and prompt engineering to iterate the product experience."
+    ],
+    "outcomes": [
+      "Selected for the NYU Leslie Startup Bootcamp."
+    ],
+    "thumbAlt": "Artsonna project logo"
+  },
+  {
+    "id": "gravityplaybook",
+    "title": "The Gravity Playbook",
+    "cats": [
+      "apps"
+    ],
+    "context": "Team of 4 · WNBA Mini Data Jam · October 2026",
+    "date": "October 2026",
+    "summary": "A four-person WNBA analytics project exploring player positioning and defensive attention. I contributed presentation design, technical storytelling, and analysis discussions.",
+    "description": "The Gravity Playbook was a four-person sports analytics project for the WNBA Mini Data Jam in October 2026. We explored WNBA player positioning and the Gravity metric, which represents defensive attention. The team used AWS Kiro during development. My primary contributions were presentation design, technical storytelling, and collaborative data-analysis discussions.",
+    "skills": [
+      "AWS Kiro"
+    ],
+    "skillsLabel": "Team tools",
+    "contributions": [
+      "Designed the project presentation.",
+      "Helped communicate the analysis through technical storytelling.",
+      "Participated in collaborative data-analysis discussions."
+    ],
+    "personalSkills": [
+      "Presentation Design",
+      "Technical Storytelling",
+      "Collaborative Data Analysis"
+    ],
+    "thumb": "images/logo/gravity-playbook-logo.png",
+    "thumbAlt": "The Gravity Playbook logo: an orange basketball framed by smaller basketballs",
+    "preserveThumb": true,
+    "media": [],
+    "repo": "",
+    "demo": "",
     "metrics": []
   },
   {
@@ -82,11 +123,10 @@ const PROJECTS = [
       "ai",
       "music"
     ],
-    "context": "Built in one hour · NY Tech Week",
-    "summary": "I built a voice assistant for songwriting in one hour at NY Tech Week.",
-    "description": "What could I build with one hour to learn a voice AI tool? At AssemblyAI’s Voice AI Meetup during NY Tech Week, I built and shipped a working music theory assistant. Musicians can talk to it for suggestions to craft, improve, or finish a song. I used Claude Code to connect AssemblyAI’s Voice Agent API to a FastAPI application.",
+    "context": "Conversational voice AI",
+    "summary": "A conversational voice-AI project exploring music-theory and songwriting guidance with AssemblyAI and FastAPI.",
+    "description": "Music Theory Agent is a conversational voice-AI project focused on music-theory and songwriting guidance. It involves the AssemblyAI Voice Agent API and FastAPI, bringing together my interests in conversational AI, voice interfaces, and music technology. The source includes a browser voice interface and a FastAPI endpoint for short-lived AssemblyAI tokens.",
     "skills": [
-      "Claude Code",
       "AssemblyAI Voice Agent API",
       "FastAPI",
       "Voice AI"
@@ -95,7 +135,9 @@ const PROJECTS = [
     "media": [],
     "repo": "https://github.com/AparCode/music-theory-assistant",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "Live voice interaction and project completion have not yet been verified.",
+    "thumbAlt": "Music Theory Agent project logo"
   },
   {
     "id": "maara",
@@ -130,7 +172,7 @@ const PROJECTS = [
       "20-query retrieval benchmark across 29 source-code chunks",
       "Dense retrieval ranked the relevant chunk first for 19/20 queries",
       "Dense MRR 0.963 vs. hybrid RRF 0.877 vs. BM25 0.727",
-      "Strongest reported few-shot setup reached 100% pass@1 with a 13-point gain associated with the strategy/evaluator gate; keep this metric tied to that setup."
+      "Strongest reported few-shot setup reached 100% pass@1 with a 13-point gain associated with the strategy/evaluator gate."
     ]
   },
   {
@@ -142,12 +184,13 @@ const PROJECTS = [
     ],
     "context": "Team of 3 · March 2026 – May 2026",
     "summary": "Music recommendations from a voice recording. I worked on the audio features, models, and app.",
-    "description": "Mood-y takes a voice recording, detects an emotion, and recommends music to match. In our team of three, I co-developed the system from acoustic features to the FastAPI/React application. I extracted 112-dimensional features with Librosa and compared classifiers across eight RAVDESS emotions. Our best SVM configuration reached 91.7% accuracy and 0.916 F1 on the project evaluation.",
+    "description": "Mood-y takes a voice recording, detects an emotion, and recommends music to match. In our team of three, I co-developed the system from acoustic features to the FastAPI/React application. I extracted 112-dimensional features with Librosa and compared SVM and Random Forest classifiers across eight RAVDESS emotions. Our best SVM configuration reached 91.7% accuracy and 0.916 F1 on the project evaluation.",
     "skills": [
       "Python",
       "Librosa",
       "scikit-learn",
       "SVM",
+      "Random Forest",
       "RAVDESS",
       "FastAPI",
       "React",
@@ -295,8 +338,8 @@ const PROJECTS = [
       "apps"
     ],
     "context": "Hackathon · HACK.COMS ’25",
-    "summary": "Outfit suggestions with Gemini. I built the JavaFX frontend and connected it to the backend.",
-    "description": "Deciding what to wear became our team’s challenge for HACK.COMS ’25. We built VirtualCloset, an AI wardrobe assistant that suggests outfits using Gemini, Pandas, JavaFX, and FastAPI. My contribution was developing the frontend and connecting it to the backend so users could interact with the wardrobe assistant.",
+    "summary": "A collaborative wardrobe assistant with Gemini-powered outfit suggestions. I developed the closet-page interface and integrated it with the backend.",
+    "description": "For HACK.COMS ’25, our team built VirtualCloset, an AI wardrobe assistant with Gemini-powered outfit suggestions. I developed the closet-page interface, integrated JavaFX frontend functionality with the Python/FastAPI backend, and debugged asynchronous interactions. The collaborative project also used SQLite to support the wardrobe application.",
     "skills": [
       "Java",
       "JavaFX",
@@ -315,7 +358,12 @@ const PROJECTS = [
     "media": [],
     "repo": "https://github.com/ib9168/Virtual_Closet_HACKCOMS-25",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "contributions": [
+      "Developed the closet-page interface.",
+      "Integrated JavaFX frontend functionality with the Python/FastAPI backend.",
+      "Debugged asynchronous interactions."
+    ]
   },
   {
     "id": "resopulse",

@@ -12,18 +12,42 @@
   const external = (label, href) => h('a', {href, target: '_blank', rel: 'noopener noreferrer'}, label);
   let activeCategory = 'all';
   const categoryLabel = id => id === 'gfx' ? 'Graphics' : id === 'music' ? 'Music Tech' : id === 'apps' ? 'Apps & Data' : CATEGORIES.find(c => c.id === id)?.label || id;
+  function videoPreview(id, fallbackTitle) {
+    const video = VIDEOS[id];
+    if (!video) return null;
+    const preview = external('', 'https://www.youtube.com/watch?v=' + id);
+    preview.className = 'video-preview';
+    preview.setAttribute('aria-label', `Watch ${video.title || fallbackTitle} on YouTube (opens in a new tab)`);
+    preview.append(h('img', {src:video.thumbnail, alt:`Video thumbnail: ${video.title || fallbackTitle}`, width:480, height:360, loading:'lazy', decoding:'async'}),
+      h('span', {class:'video-play','aria-hidden':'true'}, '▶'));
+    return preview;
+  }
+  function videoCard(p, video) {
+    return h('article', {class:'video-card'}, videoPreview(video.id, video.label),
+      h('h4', {}, external(VIDEOS[video.id]?.title || video.label, 'https://www.youtube.com/watch?v=' + video.id)),
+      h('p', {}, p.summary));
+  }
   function openProject(p) {
     $('projectDetailTitle').textContent = p.title;
+    const videos = (p.media || []).filter(media => media.type === 'youtube');
     $('projectDetailBody').replaceChildren(
-      h('p', {class:'context'}, p.context), h('p', {}, p.description),
-      h('h3', {}, 'Tools'), h('p', {}, p.skills.join(' · ')),
+      h('div', {class:'detail-identity'},
+        p.thumb ? h('img', {src:p.thumb, alt:p.thumbAlt || `${p.title} project logo`, class:'detail-logo', width:96, height:96}) : null,
+        h('p', {class:'context'}, p.context)),
+      h('p', {}, p.description),
+      ...(p.contributions?.length ? [h('h3', {}, 'My contribution'), h('ul', {}, p.contributions.map(text => h('li', {}, text)))] : []),
+      h('h3', {}, p.skillsLabel || 'Tools'), h('p', {}, p.skills.join(' · ')),
+      ...(p.outcomes?.length ? [h('h3', {}, 'Outcome'), h('ul', {}, p.outcomes.map(text => h('li', {}, text)))] : []),
       ...(p.metrics?.length ? [h('h3', {}, 'Evaluation'), h('ul', {}, p.metrics.map(metric => h('li', {}, metric)))] : []),
-      h('div', {class:'project-links'}, p.repo ? external('Code ↗', p.repo) : null, p.demo ? external('View project ↗', p.demo) : null));
+      ...(p.verificationNote ? [h('p', {class:'verification-note'}, p.verificationNote)] : []),
+      h('div', {class:'project-links'}, p.repo ? external('Code ↗', p.repo) : null, p.demo ? external('View project ↗', p.demo) : null),
+      ...(videos.length ? [h('h3', {class:'detail-video-heading'}, 'Watch the project'), ...videos.map(video => videoCard(p, video))] : []));
     $('projectDetail').showModal();
+    $('projectDetail').scrollTop = 0;
   }
   function project(p) {
     const card = h('button', {class:'project-card', type:'button', 'aria-haspopup':'dialog', 'aria-label':`Read about ${p.title}`},
-      h('img', {src:p.thumb, alt:'', width:60, height:60, loading:'lazy'}),
+      h('img', {src:p.thumb, alt:p.thumbAlt || `${p.title} project logo`, class:p.preserveThumb ? 'preserve-artwork' : '', width:60, height:60, loading:'lazy'}),
       h('span', {class:'project-card-copy'},
         h('span', {class:'project-type'}, p.context),
         h('span', {class:'project-name'}, p.title),
@@ -49,6 +73,13 @@
     });
     $('projectContent').replaceChildren(filters, h('p', {id:'projectCount',class:'sr-only',role:'status'}), h('div', {id:'techProjectGrid',class:'tech-project-grid'}));
     renderProjectGrid();
+    const demos = PROJECTS.flatMap(p => (p.media || [])
+      .filter(media => media.type === 'youtube' && !MUSIC_TRACKS.some(track => track.id === media.id))
+      .map(video => videoCard(p, video)));
+    if (demos.length) $('projectContent').append(h('section', {class:'project-videos','aria-labelledby':'videosTitle'},
+      h('p', {class:'eyebrow'}, 'Videos'), h('h3', {id:'videosTitle'}, 'Software & AI demonstrations'),
+      h('p', {class:'video-intro'}, 'A closer look at the projects. Watch each demo on YouTube.'),
+      h('div', {class:'video-grid'}, demos)));
   }
   function experience(entry) {
     return h('article', {class:'experience'}, h('div', {}, h('h3', {}, entry.org), h('p', {class:'when'}, entry.when)),
@@ -64,10 +95,10 @@
     document.documentElement.dataset.mode = mode;
     $('modeSwitch').setAttribute('aria-checked', String(music));
     document.querySelector('meta[name=theme-color]').content = music ? '#160e16' : '#091722';
-    $('heroRole').textContent = music ? 'I’m a music producer.' : 'I’m an AI & software engineer.';
+    $('heroRole').textContent = music ? 'I’m a music producer.' : 'I’m an applied AI software engineer.';
     $('heroIntro').textContent = music
       ? 'I make music as Illumidove — original pieces, remixes, and mashups. I also play piano, and I enjoy bringing sound and interactive visuals together.'
-      : 'I’m a Computer Science B.S./M.S. graduate from RIT. I build software, explore applied AI, and enjoy figuring out how an idea becomes something people can use.';
+      : 'I’m a Computer Science B.S./M.S. graduate from RIT and an AI generalist. I build software and explore applied AI, with a particular interest in music, audio, entertainment, and creative technology.';
     $('heroActions').replaceChildren(music ? link('Listen on YouTube ↗', PROFILE.youtube, 'button primary') : link('View resume ↗', PROFILE.resume, 'button primary'),link(music ? 'Explore my music ↓' : 'Explore my projects ↓', '#projects', 'text-link'));
     $('heroNote').textContent = music ? 'My engineering work is one switch away.' : 'Curious about my creative side? Try the Music switch.';
     $('projectsEyebrow').textContent = music ? 'Music / Projects' : 'Tech / Projects';
@@ -76,7 +107,9 @@
     if (music) {
       $('projectContent').replaceChildren(...MUSIC_TRACKS.map((track, i) => h('article', {class:'track'},
         h('span', {class:'track-number','aria-hidden':'true'},String(i+1).padStart(2,'0')),
-        h('div', {}, h('h3', {}, track.title), h('p', {}, track.note)),external('Listen ↗','https://www.youtube.com/watch?v='+track.id))));
+        videoPreview(track.id, track.title),
+        h('div', {class:'track-copy'}, h('h3', {}, track.title), h('p', {}, track.note)),
+        h('a', {class:'track-listen', href:'https://www.youtube.com/watch?v='+track.id, target:'_blank', rel:'noopener noreferrer', 'aria-label':`Listen to ${track.title} on YouTube (opens in a new tab)`}, 'Listen ↗'))));
     } else {
       renderTechProjects();
     }

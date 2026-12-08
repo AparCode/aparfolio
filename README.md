@@ -9,7 +9,8 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 ## Update content
 
 - `data.js`: existing project descriptions, links, skills, experience, and music tracks.
-- `app.js`: shared renderers, mode introductions, and music skill groups.
+- `app.js`: shared renderers, project dialogs, video previews, mode introductions, and music skill groups.
+- `videos.js`: verified YouTube titles and local thumbnail paths, keyed by video ID.
 - `style.css`: centralized color tokens, responsive layout, and reduced-motion rules.
 - `images/`: supplied branding, optimized portrait, and project artwork.
 - `resume.pdf`: supplied resume. Replace this file to update it.
@@ -34,9 +35,47 @@ Music catalog refreshed from the public Illumidove Videos page on October 22, 20
 
 Video captions adapted from the creator-written YouTube descriptions on October 22, 2026. Captions retain first-person production stories and are shortened for the portfolio; source descriptions are saved locally in reference/redesign/youtube-descriptions.json.
 
-Tech projects now follow Tech-Projects-Page.pdf: all 19 projects, five category filters with computed counts, rounded outlined cards, and keyboard-accessible detail dialogs. Verified all filters, Enter/Escape dialog behavior, 390px mobile layout, and preservation of all 16 Music entries. Assets use a version query to refresh older browser caches.
+Tech projects now follow Tech-Projects-Page.pdf: all 20 projects, five category filters with computed counts, rounded outlined cards, and keyboard-accessible detail dialogs. Verified all filters, Enter/Escape dialog behavior, 390px mobile layout, and preservation of all 16 Music entries. Assets use a version query to refresh older browser caches.
 
 
 ## Tech projects layout
 
-The Tech collection follows Tech-Projects-Page.pdf: a large Tilt Neon heading, counted category filters, and three columns of rounded blue-outline cards. Cards open a keyboard-accessible detail dialog. The grid becomes two columns on tablet and one on mobile. All 19 projects remain available; Music mode keeps its 16 tracks. Verified all five filter counts, keyboard dialog opening and Escape/focus return, mode switching, and desktop/mobile layout (1440px and 390px).
+The Tech collection follows Tech-Projects-Page.pdf: a large Tilt Neon heading, counted category filters, and three columns of rounded blue-outline cards. Cards open a keyboard-accessible detail dialog. The grid becomes two columns on tablet and one on mobile. All 20 projects remain available; Music mode keeps its 16 tracks, now with thumbnails. Verified all five filter counts, keyboard dialog opening and Escape/focus return, mode switching, and desktop/mobile layout (1440px and 390px).
+
+## December 2026 update
+
+Preserved the static HTML/CSS/JavaScript stack, Tilt Neon display font, full-width desktop project grid, navigation, Tech default, and Music switch.
+
+- Updated Artsonna with the four-person prototype, Base44/prompt-engineering work, August 2026–present dates, and NYU Leslie Startup Bootcamp selection.
+- Added The Gravity Playbook (October 2026) with accurate presentation, storytelling, and collaborative analysis attribution. AWS Kiro is labeled as a team tool. The supplied logo is copied unchanged to `images/logo/gravity-playbook-logo.png` and shown without cropping in the project card and detail dialog.
+- Kept all 19 previous projects. Refined Music Theory Agent, MAARA, Mood-y, FrequencyPrint, and VirtualCloset against the supplied December brief.
+- Updated the introduction to applied AI software engineer / AI generalist, including music, audio, entertainment, and creative technology interests.
+- Added five Software & AI demonstration previews below the Tech grid. Six existing project-specific YouTube videos now appear in their project dialogs, including Mystical Ocean in XRLive. Music mode retains all 16 titles and creator-voice captions, with previews added.
+- Verified the 21 distinct existing video IDs using YouTube oEmbed on December 7, 2026. The returned titles and thumbnails are used directly. Local thumbnails total approximately 197 KB and load lazily; no player, sound, or video autoplays. Preview images retain their full 4:3 artwork.
+
+### Source verification and pending content
+
+Music Theory Agent's public source was reviewed at:
+- https://github.com/AparCode/music-theory-assistant/blob/main/backend/main.py
+- https://github.com/AparCode/music-theory-assistant/blob/main/docs/index.html
+
+The source contains a FastAPI token endpoint and browser voice interface. No credentials or paid voice session were used to test it, so completed/live operation is not claimed. Supply its confirmed status, dates, personal contribution, and a working demo URL if you want those published.
+
+Gravity Playbook has no supplied repository, presentation, or demo URL; those links remain omitted. No additional logo assets are missing. Dates and individual contribution details for other projects remain as supplied rather than inferred.
+
+No new December YouTube URLs were supplied. The 16-track music catalog remains the existing curated catalog, with its original captions preserved. To add a newer upload, supply its exact YouTube URL, title, desired description (or your channel description), and project association/category. Add the track to `MUSIC_TRACKS`, or add `{type:'youtube', id:'VERIFIED_ID', label:'Verified title'}` to a project's `media`. Add its verified title and local thumbnail path to `VIDEOS` in `videos.js`; store the thumbnail in `images/videos/`. Entries without verified metadata keep their text links but show no invented image.
+
+### Files and delivery
+
+Changed: `data.js`, `app.js`, `style.css`, `index.html`, and this `README.md`. Added: `videos.js`, `images/videos/` (21 thumbnails), and `images/logo/gravity-playbook-logo.png`. The refreshed `Aparfolio-Website.zip` contains the full static site, assets, resume, README, and license. Local reference material is excluded.
+
+No changes have been pushed or deployed. Open `index.html` directly after extracting the ZIP, or use the local server command above.
+
+### December validation
+
+- `node --check app.js`, `node --check data.js`, and `node --check videos.js` passed. There are no package-based lint, build, or test commands in this static project.
+- All 47 referenced local content assets exist. Confirmed 20 unique project IDs, all 16 music captions preserved, and verified metadata for all 21 YouTube IDs.
+- The Gravity Playbook asset matches the supplied file byte-for-byte.
+- Browser review at 1440px desktop and 390px mobile confirmed three/one-column project layouts without horizontal overflow, all five filter counts (20/9/8/6/7), project dialogs, Enter/Escape and focus restoration, keyboard mode switching, updated mode content, fresh-load Tech default, and working section targets.
+- No browser console errors/warnings or broken loaded images were observed. Video links point to the verified IDs; no iframe/video/audio players autoplay. Existing reduced-motion rules are retained.
+- External repositories and demos were not comprehensively availability-tested. Music Theory Agent's live voice session remains untested.
