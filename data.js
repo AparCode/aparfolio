@@ -838,6 +838,25 @@ const EXPERIENCE_GROUPS = [
 const MUSIC_TRACKS = [
   {
     "type": "youtube",
+    "id": "T4d-VksPOWI",
+    "title": "I Remade EXO-KASE's \"Waking Up The City\" Highlight Medley Without Hearing It",
+    "note": "I did my very first EXO-adjacent highlight medley challenge!"
+  },
+
+  {
+    "type": "youtube",
+    "id": "1Kkh-ygSKVc",
+    "title": "XLOV (Rui & Haru) - All Tied Up (Illumidove Remix)",
+    "note": "Taking influence from amazing spooky tracks like Michael Jackson's \"Thriller\", I put a funky Halloween spin on an XLOV subunit track, \"All Tied Up\""
+  },
+  {
+    "type": "youtube",
+    "id": "_ntdW1TQzgE",
+    "title": "I Remade AND2BLE's \"Sequence 02: Attraction\" Highlight Medley Without Hearing It",
+    "note": "Had a lot of fun recreating five instrumentals from AND2BLE's highlight medley, especially the lead single."
+  },
+  {
+    "type": "youtube",
     "id": "kmszaR_KIxs",
     "title": "I Remade NMIXX's \"Strange Muse\" Highlight Medley Without Hearing It",
     "note": "Another highlight medley challenge, this time with one of my favorite K-pop groups, NMIXX! I focused on making the instrumentals sound fuller and used their acapella medley to figure out the chords. These took forever, but I finished just in time for the album release!"
