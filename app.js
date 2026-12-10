@@ -9,7 +9,7 @@
     return node;
   }
   const link = (label, href, className = '') => h('a', {href, class: className}, label);
-  const external = (label, href) => h('a', {href, target: '_blank', rel: 'noopener noreferrer'}, label);
+  const external = (label, href, className = '') => h('a', {href, target: '_blank', rel: 'noopener noreferrer', ...(className ? {class: className} : {})}, label);
   let activeCategory = 'all';
   const categoryLabel = id => id === 'gfx' ? 'Graphics' : id === 'music' ? 'Music Tech' : id === 'apps' ? 'Apps & Data' : CATEGORIES.find(c => c.id === id)?.label || id;
   function videoPreview(id, fallbackTitle) {
@@ -51,7 +51,7 @@
     const card = h('button', {class:'project-card', type:'button', 'aria-haspopup':'dialog', 'aria-label':`Read about ${p.title}`},
       h('img', {src:p.thumb, alt:p.thumbAlt || `${p.title} project logo`, class:p.preserveThumb ? 'preserve-artwork' : '', width:60, height:60, loading:'lazy'}),
       h('span', {class:'project-card-copy'},
-        h('span', {class:'project-type'}, projectContext(p) + (projectYear(p) ? '' : ' · Date not supplied')),
+        h('span', {class:'project-type'}, projectContext(p)),
         h('span', {class:'project-name'}, p.title),
         h('span', {class:'project-summary'}, p.summary)),
       h('span', {class:'project-tags'}, p.cats.map(c => h('span', {class:'project-tag'}, categoryLabel(c)))));
@@ -95,12 +95,12 @@
     $('heroIntro').textContent = music
       ? 'I make music as Illumidove — original pieces, remixes, and mashups. I also play piano, and I enjoy bringing sound and interactive visuals together.'
       : 'I’m a Computer Science B.S./M.S. graduate from RIT and an AI generalist. I build software and explore applied AI, with a particular interest in music, audio, entertainment, and creative technology.';
-    $('heroActions').replaceChildren(music ? link('Listen on YouTube ↗', PROFILE.youtube, 'button primary') : link('View resume ↗', PROFILE.resume, 'button primary'),link(music ? 'View Music ↓' : 'View Projects ↓', music ? '#projects' : '#featured', 'text-link'), ...(music ? [link('Resume ↗', PROFILE.resume, 'text-link')] : []));
+    $('heroActions').replaceChildren(music ? external('Listen on YouTube ↗', PROFILE.youtube, 'button primary') : external('View resume ↗', PROFILE.resume, 'button primary'),link(music ? 'View Music ↓' : 'View Projects ↓', music ? '#projects' : '#featured', 'text-link'), ...(music ? [external('Resume ↗', PROFILE.resume, 'text-link')] : []));
     $('featured').hidden = music;
     $('heroNote').textContent = music ? 'My engineering work is one switch away.' : 'Curious about my creative side? Try the Music switch.';
     $('projectsEyebrow').textContent = music ? 'Music / Projects' : 'Tech / Projects';
     $('projectsTitle').textContent = music ? 'Compositions, remixes & experiments' : 'All Projects';
-    $('projectsIntro').textContent = music ? 'From my Illumidove channel. Choose a track to listen on YouTube.' : 'My full collection, newest dated work first. Projects without supplied dates follow.';
+    $('projectsIntro').textContent = music ? 'From my Illumidove channel. Choose a track to listen on YouTube.' : 'My full collection, newest first.';
     if (music) {
       $('projectContent').replaceChildren(...MUSIC_TRACKS.map((track, i) => h('article', {class:'track'},
         h('span', {class:'track-number','aria-hidden':'true'},String(i+1).padStart(2,'0')),
@@ -117,7 +117,7 @@
     $('experienceContent').replaceChildren(...(!music ? [h('p', {class:'education'},'Rochester Institute of Technology · B.S. & M.S. in Computer Science · Aug 2021 – May 2026')] : []), ...entries.map(experience));
     if (music) $('experienceContent').append(experience({org:'XRLive: Under the Sea',when:'RIT · Frameless Symposium',role:'Composition & interactive visuals',bullets:['Composed the music and sound effects in Ableton for an underwater-themed interactive projection experience.','Created a fabric-movement effect in TouchDesigner using MediaPipe.']}));
     $('contactIntro').textContent = music ? 'Want to talk about music or creative projects? I’d love to hear from you.' : 'I’m interested in early-career opportunities in AI and software engineering.';
-    $('contactLinks').replaceChildren(...(music ? [external('Illumidove on YouTube ↗', PROFILE.youtube)] : [external('GitHub ↗', PROFILE.github),external('LinkedIn ↗', PROFILE.linkedin),link('Resume (PDF) ↗', PROFILE.resume)]));
+    $('contactLinks').replaceChildren(...(music ? [external('Illumidove on YouTube ↗', PROFILE.youtube)] : [external('GitHub ↗', PROFILE.github),external('LinkedIn ↗', PROFILE.linkedin),external('Resume (PDF) ↗', PROFILE.resume)]));
     if (announce) $('modeStatus').textContent = `${music ? 'Music' : 'Tech'} mode selected. Portfolio content updated.`;
   }
 
@@ -147,7 +147,7 @@
     box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}});show();return box;
   }
   $('featuredGrid').replaceChildren(...FEATURED_IDS.map(id=>{const p=PROJECTS.find(p=>p.id===id);const card=project(p);card.append(h('span',{class:'featured-tools'},p.skills.slice(0,4).join(' · ')));return card;}));
-  $('profileLinks').replaceChildren(external('LinkedIn ↗',PROFILE.linkedin),external('Linktree ↗',PROFILE.linktree),external('YouTube ↗',PROFILE.youtube),external('GitHub ↗',PROFILE.github),link('Resume ↗',PROFILE.resume));
+  $('profileLinks').replaceChildren(external('LinkedIn ↗',PROFILE.linkedin),external('Linktree ↗',PROFILE.linktree),external('YouTube ↗',PROFILE.youtube),external('GitHub ↗',PROFILE.github),external('Resume ↗',PROFILE.resume));
   $('archiveGrid').replaceChildren(...PORTFOLIO_ARCHIVE.map((entry,i)=>{
     const preview=h('img',{src:entry.image,alt:entry.name+' portfolio screenshot',loading:'lazy',width:1440,height:1000});
     preview.addEventListener('error',()=>preview.replaceWith(h('p',{class:'archive-placeholder'},'Screenshot unavailable')),{once:true});
