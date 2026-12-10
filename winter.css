@@ -1,0 +1,22 @@
+/* Winter colors follow the supplied Tech and Music headliners. */
+:root{color-scheme:light;--bg:#c5e1f6;--wash:#78a7ce;--accent:#174e76;--ink:#102837;--muted:#304c60;--line:#6d93ad;--header:#b5d9f2;--glow:#e9f7ff88;--surface:#edf7ffcc}
+:root[data-mode=music]{--bg:#fbd2e1;--wash:#d691af;--accent:#74375f;--ink:#352334;--muted:#65465b;--line:#b688a1;--header:#f6c6da;--glow:#fff0f788;--surface:#fff4f9cc}
+body:before{background:linear-gradient(165deg,var(--bg),var(--wash));z-index:-2}
+#snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.site-header{background:var(--header)}.brand img{object-fit:contain;border-radius:0}.brand{font-size:28px;padding-inline:18px}.site-header nav a{font-size:clamp(19px,2vw,28px)}
+.mode-switch{color:#f7f5fa}.profile-links{display:flex;justify-content:flex-end;gap:24px;flex-wrap:wrap;padding-block:14px;font-size:14px}.profile-links a{min-height:30px}
+.hero{padding-top:42px;grid-template-columns:1.65fr 1fr;gap:5%;min-height:680px}.hero .role{font-size:clamp(24px,2.5vw,36px)}
+.portrait{position:relative;overflow:visible;isolation:isolate;border:2px solid #ffffffa8;box-shadow:0 8px 32px #37587725;margin:18px 25px 0}.portrait img{border-radius:26%;position:relative}
+.portrait:before{content:'';position:absolute;inset:-45px;z-index:-1;background:repeating-conic-gradient(from 0deg,transparent 0deg 28deg,#eefaffaa 29deg 31deg,transparent 32deg 60deg);clip-path:polygon(50% 0,58% 28%,85% 15%,72% 42%,100% 50%,72% 58%,85% 85%,58% 72%,50% 100%,42% 72%,15% 85%,28% 58%,0 50%,28% 42%,15% 15%,42% 28%)}
+.primary{background:var(--accent);color:#fff}.primary:hover{background:var(--ink);color:#fff}
+.project-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 4px 16px #20384a0b}.project-card:hover{background:#ffffffdf;border-color:var(--accent)}
+.project-card>img{border-radius:12px}.project-filter{border:1px solid var(--line);color:var(--ink)}.project-filter[aria-pressed=true]{background:var(--accent);color:#fff}.project-filter[aria-pressed=true] .category-count{color:#fff}.category-count{color:var(--accent)}
+.project-tag{color:var(--accent)}.featured-tools{grid-column:1/-1;font:13px/1.5 Arial;color:var(--muted)}#featuredGrid{margin:28px 0}#featured{border-top:0}#featured[hidden]{display:none}
+[data-mode=tech] #projectsTitle{font-size:clamp(34px,4vw,52px)}[data-mode=tech] #projectsIntro{font:16px/1.7 Arial;color:var(--muted)}
+#projectDetail{background:var(--bg);color:var(--ink);border-color:var(--line)}.detail-close{position:sticky;top:0;background:var(--surface);z-index:1}#projectDetail::backdrop{background:#102839a8}
+.media-gallery{margin-block:28px}.media-gallery figure{margin:0}.media-gallery img{width:100%;max-height:420px;object-fit:contain;background:#ffffff70}.media-gallery figcaption{font-size:14px;color:var(--muted);margin-top:8px}.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.gallery-status{margin:0}.gallery-controls button{border:1px solid var(--accent);border-radius:6px;padding:10px;background:var(--surface);color:var(--ink);cursor:pointer}.gallery-controls button:disabled{opacity:.45;cursor:default}.media-empty{font-size:14px;margin-top:24px;color:var(--muted)}
+.archive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}.archive-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0 20px 24px}.archive-card>img{display:block;width:calc(100% + 40px);height:auto;aspect-ratio:1.44;object-fit:contain;margin:0 -20px 24px;background:#fff}.archive-card .button{font-size:14px}.archive-placeholder{padding:40px 0}.archive-card h3{font-family:var(--display)}
+@media(max-width:1100px){.hero{min-height:600px}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.hero{grid-template-columns:1fr;min-height:auto;padding-block:35px 65px}.portrait{margin:20px 0;max-width:250px}.profile-links{justify-content:center;gap:10px 20px;font-size:13px}.archive-grid{grid-template-columns:1fr}.project-card{padding:22px 18px}.site-header nav a{font-size:16px}.brand{font-size:25px;padding-inline:4%}.section{padding-block:50px}}
+
+.portrait:before{background:url("images/snowflake.svg") center/contain no-repeat;clip-path:none}

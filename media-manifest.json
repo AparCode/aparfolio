@@ -1,0 +1,591 @@
+{
+  "projects": [
+    {
+      "id": "artsonna",
+      "cover": "images/logo/artsonna-logo.png",
+      "media": [],
+      "repo": "https://github.com/Likhithaa-Guntaka/artsonna",
+      "demo": "https://artsonna.base44.app/"
+    },
+    {
+      "id": "gravityplaybook",
+      "cover": "images/logo/gravity-playbook-logo.png",
+      "media": [],
+      "repo": "",
+      "demo": ""
+    },
+    {
+      "id": "musictheoryagent",
+      "cover": "images/logo/music-theory-agent-logo.png",
+      "media": [],
+      "repo": "https://github.com/AparCode/music-theory-assistant",
+      "demo": ""
+    },
+    {
+      "id": "maara",
+      "cover": "images/logo/maara-logo.png",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "0hhFTL5B0VA",
+          "label": "MAARA demo"
+        }
+      ],
+      "repo": "https://github.com/AparCode/maara",
+      "demo": ""
+    },
+    {
+      "id": "moody",
+      "cover": "images/logo/moody-logo.png",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "7eI5m9MXY8E",
+          "label": "Mood-y demo"
+        }
+      ],
+      "repo": "https://github.com/sadhvikoli/voice-mood-music-recommender",
+      "demo": ""
+    },
+    {
+      "id": "frequencyprint",
+      "cover": "images/logo/frequencyprint-logo.png",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "N6JO_qRjtS8",
+          "label": "FrequencyPrint demo"
+        },
+        {
+          "type": "image",
+          "src": "images/frequencyprint_demo.png",
+          "alt": "FrequencyPrint demo screenshot"
+        }
+      ],
+      "repo": "https://github.com/AparCode/frequency-print",
+      "demo": "https://aparcode.github.io/frequency-print/"
+    },
+    {
+      "id": "orderup",
+      "cover": "images/logo/orderup-logo.png",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "Hfh6DiiAWEU",
+          "label": "OrderUp demo"
+        },
+        {
+          "type": "image",
+          "src": "images/orderup_demo.jpg",
+          "alt": "OrderUp gameplay"
+        },
+        {
+          "type": "image",
+          "src": "images/orderup_demo_2.jpg",
+          "alt": "OrderUp financial metrics"
+        },
+        {
+          "type": "image",
+          "src": "images/orderup_demo_3.jpg",
+          "alt": "OrderUp Gemini output"
+        }
+      ],
+      "repo": "https://github.com/Lilly-Rowland/OrderUp",
+      "demo": ""
+    },
+    {
+      "id": "underthesea",
+      "cover": "images/logo/underthesea-logo.png",
+      "media": [
+        {
+          "type": "image",
+          "src": "images/frameless.gif",
+          "alt": "Under the Sea interactive projection"
+        },
+        {
+          "type": "youtube",
+          "id": "8niyMsKDXEo",
+          "label": "Mystical Ocean · Music for XRLive: Under the Sea"
+        }
+      ],
+      "repo": "https://github.com/alf9310/XRLive-VIP-Fall-2025",
+      "demo": ""
+    },
+    {
+      "id": "virtualcloset",
+      "cover": "images/logo/virtualcloset-logo.png",
+      "media": [],
+      "repo": "https://github.com/ib9168/Virtual_Closet_HACKCOMS-25",
+      "demo": ""
+    },
+    {
+      "id": "resopulse",
+      "cover": "images/logo/resopulse-logo.png",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "yNfc7ALeUkM",
+          "label": "ResoPulse demo"
+        }
+      ],
+      "repo": "https://github.com/AparCode/resopulse",
+      "demo": "https://aparcode.github.io/resopulse/"
+    },
+    {
+      "id": "visualdove",
+      "cover": "images/logo/visualdove-logo.png",
+      "media": [],
+      "repo": "https://github.com/AparCode/visual-dove",
+      "demo": ""
+    },
+    {
+      "id": "virtualkaraoke",
+      "cover": "images/logo/virtualkaraoke-logo.png",
+      "media": [
+        {
+          "type": "vimeo",
+          "id": "1084431994",
+          "label": "Virtual Karaoke demo"
+        }
+      ],
+      "repo": "",
+      "demo": ""
+    },
+    {
+      "id": "myergbuddy",
+      "cover": "images/logo/myergbuddy-logo.png",
+      "media": [
+        {
+          "type": "zoom",
+          "src": "https://rit.zoom.us/clips/share/A2F3MRZPVzdPZTJLSFQ3NlBUd2VETnJxYzJRAQ",
+          "label": "MyErgBuddy demo"
+        }
+      ],
+      "repo": "https://github.com/Lilly-Rowland/WiCHacks2025",
+      "demo": ""
+    },
+    {
+      "id": "brickstein",
+      "cover": "images/logo/brickstein-logo.png",
+      "media": [],
+      "repo": "https://github.com/Gunoo1/BrickStein",
+      "demo": ""
+    },
+    {
+      "id": "securecheckup",
+      "cover": "images/logo/securecheckup-logo.png",
+      "media": [],
+      "repo": "https://github.com/Szheng25/SecureCheckup",
+      "demo": ""
+    },
+    {
+      "id": "acertainconvexhull",
+      "cover": "images/logo/acertainconvexhull-logo.png",
+      "media": [],
+      "repo": "https://github.com/AparCode/acertainconvexhull",
+      "demo": "https://aparcode.github.io/acertainconvexhull/"
+    },
+    {
+      "id": "echoflower",
+      "cover": "images/logo/echoflower-logo.png",
+      "media": [],
+      "repo": "https://github.com/jltlm/echo-flower-scene",
+      "demo": ""
+    },
+    {
+      "id": "spotiphy",
+      "cover": "images/logo/spotiphy-logo.png",
+      "media": [],
+      "repo": "https://github.com/BuxoGabriel/Spotiphy",
+      "demo": ""
+    },
+    {
+      "id": "fibonacci",
+      "cover": "images/logo/fibonacci-logo.png",
+      "media": [],
+      "repo": "https://github.com/AparCode/fibonacci",
+      "demo": ""
+    },
+    {
+      "id": "areyousocialdistancing",
+      "cover": "images/logo/areyousocialdistancing-logo.png",
+      "media": [],
+      "repo": "https://github.com/armaan-v924/are-you-social-distancing",
+      "demo": ""
+    }
+  ],
+  "music": [
+    {
+      "id": "kmszaR_KIxs",
+      "title": "I Remade NMIXX's \"Strange Muse\" Highlight Medley Without Hearing It"
+    },
+    {
+      "id": "PUztTsoHwys",
+      "title": "I Remade XLOV's [i=!] Highlight Medley Without Hearing It"
+    },
+    {
+      "id": "Osx9m8qw5WM",
+      "title": "XLOV (Hyun & Haru) - HIPS (Illumidove Remix)"
+    },
+    {
+      "id": "w5kdshXFYUc",
+      "title": "Illumidove - Dub-Dummy"
+    },
+    {
+      "id": "vo5q7d_7uNA",
+      "title": "CHEN (EXO) - I Don't Even Mind (Illumidove Remix)"
+    },
+    {
+      "id": "FP6aoIGNwDU",
+      "title": "Illumidove - CPU"
+    },
+    {
+      "id": "yRPwJDyoVQs",
+      "title": "Illumidove - Dark Sea (Frozen II OST Recomposition)"
+    },
+    {
+      "id": "QS2Q3e6uC1Q",
+      "title": "CHANYEOL (EXO) - I'm on your side too (Revamped)"
+    },
+    {
+      "id": "LTf-Illc0-c",
+      "title": "I Remade XLOV's \"I,God\" Highlight Medley Without Hearing It"
+    },
+    {
+      "id": "8niyMsKDXEo",
+      "title": "Illumidove - Mystical Ocean"
+    },
+    {
+      "id": "flLbu3QOog4",
+      "title": "BAEKHYUN (EXO) - Elevator (Illumidove Remix) [Instrumental]"
+    },
+    {
+      "id": "HnWhDStoVg4",
+      "title": "BAEKHYUN (EXO) - Elevator (Illumidove Remix)"
+    },
+    {
+      "id": "eoNdr-9P3PE",
+      "title": "What's Up Danger (Spider-Verse) (Illumidove Remake)"
+    },
+    {
+      "id": "iBb1N8qx750",
+      "title": "Baekhyun (EXO) x Porter Robinson x Madeon - Woo, a Shelter (Mashup)"
+    },
+    {
+      "id": "ctavdGMzwH0",
+      "title": "EXO - Sweet Lies (Illumidove Remix)"
+    },
+    {
+      "id": "JCC64BSihFs",
+      "title": "EXO - Sweet Lies (Illumidove Remix) [Instrumental]"
+    }
+  ],
+  "archive": [
+    {
+      "name": "Old",
+      "url": "https://aparcode.github.io/aparfolio_old/",
+      "image": "images/archive/old.jpg"
+    },
+    {
+      "name": "Launchpad",
+      "url": "https://aparcode.github.io/aparfolio-launchpad/",
+      "image": "images/archive/launchpad.jpg"
+    },
+    {
+      "name": "Basic",
+      "url": "https://aparcode.github.io/aparfolio-basic/",
+      "image": "images/archive/basic.jpg"
+    },
+    {
+      "name": "Neon",
+      "url": "https://aparcode.github.io/aparfolio-neon/",
+      "image": "images/archive/neon.jpg"
+    }
+  ],
+  "assets": [
+    {
+      "path": "images/favicon-96x96.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/favicon.ico",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/frameless.gif",
+      "usage": "XRLive: Under the Sea gallery"
+    },
+    {
+      "path": "images/frequencyprint_demo.png",
+      "usage": "FrequencyPrint gallery"
+    },
+    {
+      "path": "images/headshot-600.jpg",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/headshot.jpg",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/launchpad_ref.jpg",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/orderup_demo.jpg",
+      "usage": "OrderUp gallery"
+    },
+    {
+      "path": "images/orderup_demo_2.jpg",
+      "usage": "OrderUp gallery"
+    },
+    {
+      "path": "images/orderup_demo_3.jpg",
+      "usage": "OrderUp gallery"
+    },
+    {
+      "path": "images/snowflake.svg",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/archive/basic.jpg",
+      "usage": "Archive: Basic"
+    },
+    {
+      "path": "images/archive/launchpad.jpg",
+      "usage": "Archive: Launchpad"
+    },
+    {
+      "path": "images/archive/neon.jpg",
+      "usage": "Archive: Neon"
+    },
+    {
+      "path": "images/archive/old.jpg",
+      "usage": "Archive: Old"
+    },
+    {
+      "path": "images/logo/about-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/acertainconvexhull-logo.png",
+      "usage": "A Certain Convex Hull cover"
+    },
+    {
+      "path": "images/logo/ai-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/areyousocialdistancing-logo.png",
+      "usage": "Are You Social Distancing? cover"
+    },
+    {
+      "path": "images/logo/artsonna-logo.png",
+      "usage": "Artsonna cover"
+    },
+    {
+      "path": "images/logo/brickstein-logo.png",
+      "usage": "BrickStein cover"
+    },
+    {
+      "path": "images/logo/coms-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/csh-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/echoflower-logo.png",
+      "usage": "Undertale Echo Flower Recreation cover"
+    },
+    {
+      "path": "images/logo/fibonacci-logo.png",
+      "usage": "Fibonacci Watch Store cover"
+    },
+    {
+      "path": "images/logo/frequencyprint-logo.png",
+      "usage": "FrequencyPrint cover"
+    },
+    {
+      "path": "images/logo/gravity-playbook-logo.png",
+      "usage": "The Gravity Playbook cover"
+    },
+    {
+      "path": "images/logo/griffiss-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/gso-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/kitware-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/maara-logo.png",
+      "usage": "MAARA cover"
+    },
+    {
+      "path": "images/logo/mit-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/moody-logo.png",
+      "usage": "Mood-y cover"
+    },
+    {
+      "path": "images/logo/music-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/music-theory-agent-logo.png",
+      "usage": "Music Theory Agent cover"
+    },
+    {
+      "path": "images/logo/myergbuddy-logo.png",
+      "usage": "MyErgBuddy cover"
+    },
+    {
+      "path": "images/logo/northeastern-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/orderup-logo.png",
+      "usage": "OrderUp cover"
+    },
+    {
+      "path": "images/logo/portfolio-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/portfolio-winter-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/resopulse-logo.png",
+      "usage": "ResoPulse cover"
+    },
+    {
+      "path": "images/logo/securecheckup-logo.png",
+      "usage": "Secure Checkup cover"
+    },
+    {
+      "path": "images/logo/sigma-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/skills-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/logo/spotiphy-logo.png",
+      "usage": "Spotiphy cover"
+    },
+    {
+      "path": "images/logo/underthesea-logo.png",
+      "usage": "XRLive: Under the Sea cover"
+    },
+    {
+      "path": "images/logo/virtualcloset-logo.png",
+      "usage": "VirtualCloset cover"
+    },
+    {
+      "path": "images/logo/virtualkaraoke-logo.png",
+      "usage": "Virtual Karaoke cover"
+    },
+    {
+      "path": "images/logo/visualdove-logo.png",
+      "usage": "VisualDove cover"
+    },
+    {
+      "path": "images/logo/wic-logo.png",
+      "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
+    },
+    {
+      "path": "images/videos/0hhFTL5B0VA.jpg",
+      "usage": "YouTube thumbnail 0hhFTL5B0VA"
+    },
+    {
+      "path": "images/videos/7eI5m9MXY8E.jpg",
+      "usage": "YouTube thumbnail 7eI5m9MXY8E"
+    },
+    {
+      "path": "images/videos/8niyMsKDXEo.jpg",
+      "usage": "YouTube thumbnail 8niyMsKDXEo"
+    },
+    {
+      "path": "images/videos/ctavdGMzwH0.jpg",
+      "usage": "YouTube thumbnail ctavdGMzwH0"
+    },
+    {
+      "path": "images/videos/eoNdr-9P3PE.jpg",
+      "usage": "YouTube thumbnail eoNdr-9P3PE"
+    },
+    {
+      "path": "images/videos/flLbu3QOog4.jpg",
+      "usage": "YouTube thumbnail flLbu3QOog4"
+    },
+    {
+      "path": "images/videos/FP6aoIGNwDU.jpg",
+      "usage": "YouTube thumbnail FP6aoIGNwDU"
+    },
+    {
+      "path": "images/videos/Hfh6DiiAWEU.jpg",
+      "usage": "YouTube thumbnail Hfh6DiiAWEU"
+    },
+    {
+      "path": "images/videos/HnWhDStoVg4.jpg",
+      "usage": "YouTube thumbnail HnWhDStoVg4"
+    },
+    {
+      "path": "images/videos/iBb1N8qx750.jpg",
+      "usage": "YouTube thumbnail iBb1N8qx750"
+    },
+    {
+      "path": "images/videos/JCC64BSihFs.jpg",
+      "usage": "YouTube thumbnail JCC64BSihFs"
+    },
+    {
+      "path": "images/videos/kmszaR_KIxs.jpg",
+      "usage": "YouTube thumbnail kmszaR_KIxs"
+    },
+    {
+      "path": "images/videos/LTf-Illc0-c.jpg",
+      "usage": "YouTube thumbnail LTf-Illc0-c"
+    },
+    {
+      "path": "images/videos/N6JO_qRjtS8.jpg",
+      "usage": "YouTube thumbnail N6JO_qRjtS8"
+    },
+    {
+      "path": "images/videos/Osx9m8qw5WM.jpg",
+      "usage": "YouTube thumbnail Osx9m8qw5WM"
+    },
+    {
+      "path": "images/videos/PUztTsoHwys.jpg",
+      "usage": "YouTube thumbnail PUztTsoHwys"
+    },
+    {
+      "path": "images/videos/QS2Q3e6uC1Q.jpg",
+      "usage": "YouTube thumbnail QS2Q3e6uC1Q"
+    },
+    {
+      "path": "images/videos/vo5q7d_7uNA.jpg",
+      "usage": "YouTube thumbnail vo5q7d_7uNA"
+    },
+    {
+      "path": "images/videos/w5kdshXFYUc.jpg",
+      "usage": "YouTube thumbnail w5kdshXFYUc"
+    },
+    {
+      "path": "images/videos/yNfc7ALeUkM.jpg",
+      "usage": "YouTube thumbnail yNfc7ALeUkM"
+    },
+    {
+      "path": "images/videos/yRPwJDyoVQs.jpg",
+      "usage": "YouTube thumbnail yRPwJDyoVQs"
+    }
+  ]
+}

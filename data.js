@@ -7,7 +7,8 @@ const PROFILE = {
   "github": "https://github.com/AparCode",
   "linkedin": "https://www.linkedin.com/in/aparnaain/",
   "youtube": "https://www.youtube.com/@illumidove",
-  "resume": "./resume.pdf"
+  "linktree": "https://linktr.ee/illumidove",
+  "resume": "./resume-applied-ai.pdf"
 };
 
 const CATEGORIES = [
@@ -33,27 +34,6 @@ const CATEGORIES = [
   }
 ];
 
-const FEATURED = [
-  {
-    "id": "maara",
-    "stat": "100%",
-    "statLabel": "pass@1 · strongest reported few-shot setup",
-    "pitch": "I co-developed the five-agent repair pipeline and worked on retrieval and evaluation."
-  },
-  {
-    "id": "moody",
-    "stat": "91.7%",
-    "statLabel": "best SVM accuracy · eight RAVDESS emotions",
-    "pitch": "I worked on the acoustic features, emotion classifiers, and end-to-end app."
-  },
-  {
-    "id": "frequencyprint",
-    "stat": "61.5%",
-    "statLabel": "best accuracy after realistic evaluation redesign",
-    "pitch": "My capstone taught me to question results that look too good. I rebuilt the evaluation after the first models failed on AI covers."
-  }
-];
-
 const PROJECTS = [
   {
     "id": "artsonna",
@@ -61,9 +41,9 @@ const PROJECTS = [
     "cats": [
       "apps"
     ],
-    "context": "Team of 4 · August 2026 – present",
+    "context": "Team of 4 · August–October 2026 — Completed",
     "summary": "A collaborative creative-platform prototype for portfolios, collaboration, and creator discovery. Selected for the NYU Leslie Startup Bootcamp.",
-    "description": "Artsonna is a creative-platform prototype I’m working on with a four-person team. We’re exploring how creators can share portfolios, find collaborators, and discover each other’s work. I use Base44 and prompt engineering to help iterate the product experience. The project brings together my interests in creative technology and entrepreneurship, and was selected for the NYU Leslie Startup Bootcamp.",
+    "description": "Artsonna is a creative-platform prototype I worked on with a four-person team. We explored how creators can share portfolios, find collaborators, and discover each other’s work. I used Base44 and prompt engineering to help iterate the product experience. The project brings together my interests in creative technology and entrepreneurship, and was selected for the NYU Leslie Startup Bootcamp.",
     "skills": [
       "Base44",
       "Prompt Engineering",
@@ -74,7 +54,7 @@ const PROJECTS = [
     "demo": "https://artsonna.base44.app/",
     "repo": "https://github.com/Likhithaa-Guntaka/artsonna",
     "metrics": [],
-    "date": "August 2026 – present",
+    "date": "August–October 2026 — Completed",
     "contributions": [
       "Collaborated with a four-person team on the creative-platform prototype.",
       "Used Base44 and prompt engineering to iterate the product experience."
@@ -118,6 +98,7 @@ const PROJECTS = [
   },
   {
     "id": "musictheoryagent",
+    "date": "June 2026",
     "title": "Music Theory Agent",
     "cats": [
       "ai",
@@ -253,6 +234,7 @@ const PROJECTS = [
   },
   {
     "id": "orderup",
+    "date": "March 2026",
     "title": "OrderUp",
     "cats": [
       "apps",
@@ -298,6 +280,7 @@ const PROJECTS = [
   },
   {
     "id": "underthesea",
+    "date": "August–November 2025",
     "title": "XRLive: Under the Sea",
     "cats": [
       "gfx",
@@ -332,6 +315,7 @@ const PROJECTS = [
   },
   {
     "id": "virtualcloset",
+    "date": "November 2025",
     "title": "VirtualCloset",
     "cats": [
       "ai",
@@ -367,6 +351,7 @@ const PROJECTS = [
   },
   {
     "id": "resopulse",
+    "date": "August–December 2025",
     "title": "ResoPulse",
     "cats": [
       "music",
@@ -396,6 +381,7 @@ const PROJECTS = [
   },
   {
     "id": "visualdove",
+    "date": "February–May 2025",
     "title": "VisualDove",
     "cats": [
       "music",
@@ -419,6 +405,7 @@ const PROJECTS = [
   },
   {
     "id": "virtualkaraoke",
+    "date": "January–May 2025",
     "title": "Virtual Karaoke",
     "cats": [
       "gfx",
@@ -449,6 +436,7 @@ const PROJECTS = [
   },
   {
     "id": "myergbuddy",
+    "date": "March 2025",
     "title": "MyErgBuddy",
     "cats": [
       "ai"
@@ -478,6 +466,7 @@ const PROJECTS = [
   },
   {
     "id": "brickstein",
+    "date": "February 2025",
     "title": "BrickStein",
     "cats": [
       "ai"
@@ -500,6 +489,7 @@ const PROJECTS = [
   },
   {
     "id": "securecheckup",
+    "date": "November 2024",
     "title": "Secure Checkup",
     "cats": [
       "apps"
@@ -524,6 +514,7 @@ const PROJECTS = [
   },
   {
     "id": "acertainconvexhull",
+    "date": "August–December 2024",
     "title": "A Certain Convex Hull",
     "cats": [
       "gfx"
@@ -546,6 +537,7 @@ const PROJECTS = [
   },
   {
     "id": "echoflower",
+    "date": "November–December 2024",
     "title": "Undertale Echo Flower Recreation",
     "cats": [
       "gfx"
@@ -566,6 +558,7 @@ const PROJECTS = [
   },
   {
     "id": "spotiphy",
+    "date": "January–April 2023",
     "title": "Spotiphy",
     "cats": [
       "music",
@@ -589,6 +582,7 @@ const PROJECTS = [
   },
   {
     "id": "fibonacci",
+    "date": "August–December 2022",
     "title": "Fibonacci Watch Store",
     "cats": [
       "apps"
@@ -613,6 +607,7 @@ const PROJECTS = [
   },
   {
     "id": "areyousocialdistancing",
+    "date": "July–August 2020",
     "title": "Are You Social Distancing?",
     "cats": [
       "ai"
@@ -843,28 +838,9 @@ const EXPERIENCE_GROUPS = [
 const MUSIC_TRACKS = [
   {
     "type": "youtube",
-    "id": "T4d-VksPOWI",
-    "title": "I Remade EXO-KASE's \"Waking Up The City\" Highlight Medley Without Hearing It",
-    "note": "I did my very first EXO-adjacent highlight medley challenge!"
-  },
-
-  {
-    "type": "youtube",
-    "id": "1Kkh-ygSKVc",
-    "title": "XLOV (Rui & Haru) - All Tied Up (Illumidove Remix)",
-    "note": "Taking influence from amazing spooky tracks like Michael Jackson's \"Thriller\", I put a funky Halloween spin on an XLOV subunit track, \"All Tied Up\""
-  },
-  {
-    "type": "youtube",
-    "id": "_ntdW1TQzgE",
-    "title": "I Remade AND2BLE's \"Sequence 02: Attraction\" Highlight Medley Without Hearing It",
-    "note": "Had a lot of fun recreating five instrumentals from AND2BLE's highlight medley, especially the lead single."
-  },
-  {
-    "type": "youtube",
     "id": "kmszaR_KIxs",
     "title": "I Remade NMIXX's \"Strange Muse\" Highlight Medley Without Hearing It",
-    "note": "Another highlight medley challenge, this time with one of my other favorite K-pop groups, NMIXX! I focused on making the instrumentals sound fuller and used their acapella medley to figure out the chords. These took forever, but I finished just in time for the album release!"
+    "note": "Another highlight medley challenge, this time with one of my favorite K-pop groups, NMIXX! I focused on making the instrumentals sound fuller and used their acapella medley to figure out the chords. These took forever, but I finished just in time for the album release!"
   },
   {
     "type": "youtube",

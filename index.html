@@ -5,35 +5,40 @@
 <title>Aparfolio — Aparnaa Senthilnathan</title>
 <meta name="description" content="Aparnaa Senthilnathan — applied AI software engineer, AI generalist, and music producer as Illumidove.">
 <meta name="theme-color" content="#091722">
-<link rel="icon" href="images/favicon.ico">
+<link rel="icon" href="images/logo/portfolio-winter-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261207">
-<script src="data.js?v=20261207" defer></script><script src="videos.js?v=20261207" defer></script><script src="app.js?v=20261207" defer></script>
+<link rel="stylesheet" href="style.css?v=20261210">
+<script src="data.js?v=20261210" defer></script><script src="videos.js?v=20261210" defer></script><script src="collections.js?v=20261210" defer></script><script src="snow.js?v=20261210" defer></script><script src="app.js?v=20261210" defer></script>
+<link rel="stylesheet" href="winter.css?v=20261210">
 </head>
 <body>
+<canvas id="snowfall" aria-hidden="true"></canvas>
 <a class="skip" href="#about">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="#about" aria-label="Aparfolio home"><img src="images/favicon-96x96.png" width="60" height="60" alt=""><span>Aparfolio</span></a>
+<a class="brand" href="#about" aria-label="Aparfolio home"><img src="images/logo/portfolio-winter-logo.png" width="60" height="60" alt=""><span>Aparfolio</span></a>
 <nav aria-label="Main navigation"><a href="#about" aria-current="location">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 <button class="mode-switch" id="modeSwitch" type="button" role="switch" aria-checked="false" aria-label="Music mode" aria-describedby="switchHelp"><span class="mode-label tech-label">Tech</span><span class="switch-housing" aria-hidden="true"><span class="switch-thumb"><i></i><i></i><i></i></span></span><span class="mode-label music-label">Music</span></button>
 <span id="switchHelp" class="sr-only">Switch between the Tech and Music portfolios.</span>
 </header>
+<div id="profileLinks" class="profile-links wrap" aria-label="Profiles"></div>
 <main>
 <section class="hero wrap" id="about" aria-labelledby="greeting">
-<div class="hero-copy"><h1 id="greeting">Hello! I’m Aparnaa.</h1><p class="role" id="heroRole">I’m an applied AI software engineer.</p><p class="intro" id="heroIntro">I’m a Computer Science B.S./M.S. graduate from RIT and an AI generalist. I build software and explore applied AI, with a particular interest in music, audio, entertainment, and creative technology.</p><div class="actions" id="heroActions"><a class="button primary" href="resume.pdf">View resume ↗</a><a class="text-link" href="#projects">Explore my projects ↓</a></div><p class="personal-note" id="heroNote">Curious about my creative side? Try the Music switch.</p></div>
+<div class="hero-copy"><h1 id="greeting">Hello! I’m Aparnaa.</h1><p class="role" id="heroRole">I’m a software engineer and an AI generalist.</p><p class="intro" id="heroIntro">I’m a Computer Science B.S./M.S. graduate from RIT and an AI generalist. I build software and explore applied AI, with a particular interest in music, audio, entertainment, and creative technology.</p><div class="actions" id="heroActions"><a class="button primary" href="resume-applied-ai.pdf">View resume ↗</a><a class="text-link" href="#projects">Explore my projects ↓</a></div><p class="personal-note" id="heroNote">Curious about my creative side? Try the Music switch.</p></div>
 <div class="portrait"><img src="images/headshot-600.jpg" width="600" height="575" alt="Aparnaa smiling, with purple light across her face" fetchpriority="high"></div>
 </section>
+<section class="section wrap" id="featured" aria-labelledby="featuredTitle"><p class="eyebrow">Selected work</p><h2 id="featuredTitle">Featured Projects</h2><div id="featuredGrid" class="tech-project-grid"></div><a class="text-link" href="#projects">View all projects ↓</a></section>
 <section class="section wrap" id="projects" aria-labelledby="projectsTitle"><div class="section-heading"><p class="eyebrow" id="projectsEyebrow">Tech / Projects</p><h2 id="projectsTitle">Projects</h2><p id="projectsIntro">Here are all of the projects I’ve worked on!</p></div><div id="projectContent"></div></section>
 <section class="section wrap" id="skills" aria-labelledby="skillsTitle"><div class="section-heading"><p class="eyebrow">Skills</p><h2 id="skillsTitle">What I work with</h2></div><div class="skills-grid" id="skillsContent"></div></section>
 <section class="section wrap" id="experience" aria-labelledby="experienceTitle"><div class="section-heading"><p class="eyebrow">Experience</p><h2 id="experienceTitle">Where I’ve contributed</h2></div><div id="experienceContent"></div></section>
+<section class="section wrap" id="archive" aria-labelledby="archiveTitle"><p class="eyebrow">The earlier versions</p><h2 id="archiveTitle">Portfolio Archive</h2><p>Oldest to newest — a look at how Aparfolio has changed.</p><div id="archiveGrid" class="archive-grid"></div></section>
 <section class="section wrap contact" id="contact" aria-labelledby="contactTitle"><p class="eyebrow">Contact</p><h2 id="contactTitle">Let’s get in touch.</h2><p id="contactIntro">I’m interested in early-career opportunities in AI and software engineering.</p><a class="email" href="mailto:apar2003@gmail.com">apar2003@gmail.com ↗</a><div class="actions" id="contactLinks"></div></section>
 </main>
-<footer class="wrap"><span>Aparfolio · Aparnaa Senthilnathan</span><a href="#about">Back to top ↑</a></footer>
+<footer class="wrap"><span>Aparfolio · Winter Edition · Aparnaa Senthilnathan</span><a href="#archive">Portfolio Archive</a><a href="#about">Back to top ↑</a></footer>
 <dialog id="projectDetail" aria-labelledby="projectDetailTitle">
 <button id="projectDetailClose" class="detail-close" type="button" aria-label="Close project details">Close ×</button>
 <h2 id="projectDetailTitle"></h2><div id="projectDetailBody"></div>
 </dialog>
 <p id="modeStatus" class="sr-only" role="status"></p>
-<noscript><p class="wrap">Read my <a href="resume.pdf">resume</a> or visit <a href="https://github.com/AparCode">GitHub</a>. Enable JavaScript to explore the project collection and Music mode.</p></noscript>
+<noscript><p class="wrap">Read my <a href="resume-applied-ai.pdf">resume</a> or visit <a href="https://github.com/AparCode">GitHub</a>. Enable JavaScript to explore the project collection and Music mode.</p></noscript>
 </body></html>
