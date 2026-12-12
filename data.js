@@ -120,7 +120,7 @@ const PROJECTS = [
     ],
     "thumb": "images/logo/music-theory-agent-logo.png",
     "media": [],
-    "repo": "https://github.com/AparCode/music-theory-assistant",
+    "repo": "",
     "demo": "",
     "metrics": [],
     "verificationNote": "Source and syntax were checked, but successful end-to-end voice interaction and deployment remain unverified. The browser button issue is unresolved, and typed chat is a placeholder.",
@@ -187,14 +187,8 @@ const PROJECTS = [
       "FastAPI / React (team)"
     ],
     "thumb": "images/logo/moody-logo.png",
-    "media": [
-      {
-        "type": "youtube",
-        "id": "7eI5m9MXY8E",
-        "label": "Mood-y demo"
-      }
-    ],
-    "repo": "https://github.com/sadhvikoli/voice-mood-music-recommender",
+    "media": [],
+    "repo": "",
     "demo": "",
     "metrics": [
       "Main team-reported SVM evaluation: 91.67% accuracy and 0.9162 F1 across eight emotion labels."
@@ -294,7 +288,7 @@ const PROJECTS = [
         "alt": "OrderUp Gemini output"
       }
     ],
-    "repo": "https://github.com/Lilly-Rowland/OrderUp",
+    "repo": "",
     "demo": "",
     "metrics": [],
     "contributions": [
@@ -360,7 +354,7 @@ const PROJECTS = [
     ],
     "thumb": "images/logo/virtualcloset-logo.png",
     "media": [],
-    "repo": "https://github.com/ib9168/Virtual_Closet_HACKCOMS-25",
+    "repo": "",
     "demo": "",
     "metrics": [],
     "contributions": [
@@ -509,7 +503,7 @@ const PROJECTS = [
     ],
     "thumb": "images/logo/brickstein-logo.png",
     "media": [],
-    "repo": "https://github.com/Gunoo1/BrickStein",
+    "repo": "",
     "demo": "",
     "metrics": [],
     "skillsLabel": "Personal work and team stack",
@@ -580,9 +574,9 @@ const PROJECTS = [
       "WebGPU",
       "HTML"
     ],
-    "thumb": "images/logo/echoflower-logo.png",
+    "thumb": "images/logo/portfolio-winter-logo.png",
     "media": [],
-    "repo": "https://github.com/jltlm/echo-flower-scene",
+    "repo": "",
     "demo": "",
     "metrics": [],
     "verificationNote": "Placement and camera behavior remained incomplete. The final terrain and character mesh were not my original assets."

@@ -5,10 +5,6 @@ const VIDEOS = {
     "title": "MAARA Self-Healing Agent Demo",
     "thumbnail": "images/videos/0hhFTL5B0VA.jpg"
   },
-  "7eI5m9MXY8E": {
-    "title": "Mood-y Demo",
-    "thumbnail": "images/videos/7eI5m9MXY8E.jpg"
-  },
   "N6JO_qRjtS8": {
     "title": "FrequencyPrint Demo",
     "thumbnail": "images/videos/N6JO_qRjtS8.jpg"

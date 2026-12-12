@@ -18,7 +18,7 @@
       "id": "musictheoryagent",
       "cover": "images/logo/music-theory-agent-logo.png",
       "media": [],
-      "repo": "https://github.com/AparCode/music-theory-assistant",
+      "repo": "",
       "demo": ""
     },
     {
@@ -37,14 +37,8 @@
     {
       "id": "moody",
       "cover": "images/logo/moody-logo.png",
-      "media": [
-        {
-          "type": "youtube",
-          "id": "7eI5m9MXY8E",
-          "label": "Mood-y demo"
-        }
-      ],
-      "repo": "https://github.com/sadhvikoli/voice-mood-music-recommender",
+      "media": [],
+      "repo": "",
       "demo": ""
     },
     {
@@ -90,7 +84,7 @@
           "alt": "OrderUp Gemini output"
         }
       ],
-      "repo": "https://github.com/Lilly-Rowland/OrderUp",
+      "repo": "",
       "demo": ""
     },
     {
@@ -115,7 +109,7 @@
       "id": "virtualcloset",
       "cover": "images/logo/virtualcloset-logo.png",
       "media": [],
-      "repo": "https://github.com/ib9168/Virtual_Closet_HACKCOMS-25",
+      "repo": "",
       "demo": ""
     },
     {
@@ -168,7 +162,7 @@
       "id": "brickstein",
       "cover": "images/logo/brickstein-logo.png",
       "media": [],
-      "repo": "https://github.com/Gunoo1/BrickStein",
+      "repo": "",
       "demo": ""
     },
     {
@@ -187,9 +181,9 @@
     },
     {
       "id": "echoflower",
-      "cover": "images/logo/echoflower-logo.png",
+      "cover": "images/logo/portfolio-winter-logo.png",
       "media": [],
-      "repo": "https://github.com/jltlm/echo-flower-scene",
+      "repo": "",
       "demo": ""
     },
     {
@@ -396,10 +390,6 @@
       "usage": "Retained supporting/legacy asset; not assigned to a project gallery"
     },
     {
-      "path": "images/logo/echoflower-logo.png",
-      "usage": "Undertale Echo Flower Recreation cover"
-    },
-    {
       "path": "images/logo/fibonacci-logo.png",
       "usage": "Fibonacci Watch Store cover"
     },
@@ -506,10 +496,6 @@
     {
       "path": "images/videos/0hhFTL5B0VA.jpg",
       "usage": "YouTube thumbnail 0hhFTL5B0VA"
-    },
-    {
-      "path": "images/videos/7eI5m9MXY8E.jpg",
-      "usage": "YouTube thumbnail 7eI5m9MXY8E"
     },
     {
       "path": "images/videos/8niyMsKDXEo.jpg",
