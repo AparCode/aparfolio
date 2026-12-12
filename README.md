@@ -84,7 +84,7 @@ No changes have been pushed or deployed. Open `index.html` directly after extrac
 
 Targeted corrections against the December 11 v19 evidence audit and the published GitHub repositories. The static stack, Tech/Music modes, Tech default, all 20 projects, the experience entries, and all 19 Music tracks are unchanged in structure.
 
-- Links: MAARA now points to the canonical public archive, https://github.com/AparCode/maara-archive (the old `AparCode/maara` link is not publicly reachable). Music Theory Agent links to its public repository.
+- Links: MAARA now points to the canonical public archive, https://github.com/AparCode/maara-archive (the old `AparCode/maara` link is not publicly reachable). Music Theory Agent links to its public repository. Mood-y and Undertale Echo Flower Recreation link to their teammate-owned public repositories.
 - Attribution: Music Theory Agent is described as an individual one-hour AssemblyAI hackathon prototype that required building with Claude. MAARA names the original three-person team. ResoPulse (team of two, with Thomas Vilar), A Certain Convex Hull (team of two, with Evan Prizel), Fibonacci (team of five), OrderUp (team of four) and VisualDove (individual) state team size or individual work on the card.
 - Evidence limits: Kitware separates the COCO fine-tuning exploration from the small-object YOLOX/RT-DETR experiments. Griffiss states 20 images for each of 20 homonyms. The Music-mode XRLive entry no longer attributes MediaPipe integration.
 - Featured projects: FrequencyPrint, MAARA, Mood-y, MyErgBuddy, Music Theory Agent and ResoPulse (six cards fill two rows; mirrors the GitHub profile pins plus computer vision).

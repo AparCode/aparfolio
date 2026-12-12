@@ -190,7 +190,7 @@ const PROJECTS = [
     ],
     "thumb": "images/logo/moody-logo.png",
     "media": [],
-    "repo": "",
+    "repo": "https://github.com/sadhvikoli/voice-mood-music-recommender",
     "demo": "",
     "metrics": [
       "Main team-reported SVM evaluation: 91.67% accuracy and 0.9162 F1 across eight emotion labels."
@@ -578,7 +578,7 @@ const PROJECTS = [
     ],
     "thumb": "images/logo/portfolio-winter-logo.png",
     "media": [],
-    "repo": "",
+    "repo": "https://github.com/jltlm/echo-flower-scene",
     "demo": "",
     "metrics": [],
     "verificationNote": "Placement and camera behavior remained incomplete. The final terrain and character mesh were not my original assets."

@@ -38,7 +38,7 @@
       "id": "moody",
       "cover": "images/logo/moody-logo.png",
       "media": [],
-      "repo": "",
+      "repo": "https://github.com/sadhvikoli/voice-mood-music-recommender",
       "demo": ""
     },
     {
@@ -183,7 +183,7 @@
       "id": "echoflower",
       "cover": "images/logo/portfolio-winter-logo.png",
       "media": [],
-      "repo": "",
+      "repo": "https://github.com/jltlm/echo-flower-scene",
       "demo": ""
     },
     {
