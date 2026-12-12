@@ -84,5 +84,17 @@ const VIDEOS = {
   "JCC64BSihFs": {
     "title": "EXO - Sweet Lies (Illumidove Remix) [Instrumental]",
     "thumbnail": "images/videos/JCC64BSihFs.jpg"
+  },
+  "T4d-VksPOWI": {
+    "title": "I Remade EXO-KASE's \"Waking Up The City\" Highlight Medley Without Hearing It",
+    "thumbnail": "images/videos/T4d-VksPOWI.jpg"
+  },
+  "1Kkh-ygSKVc": {
+    "title": "XLOV (Rui & Haru) - All Tied Up (Illumidove Remix)",
+    "thumbnail": "images/videos/1Kkh-ygSKVc.jpg"
+  },
+  "_ntdW1TQzgE": {
+    "title": "I Remade AND2BLE's \"Sequence 02: Attraction\" Highlight Medley Without Hearing It",
+    "thumbnail": "images/videos/_ntdW1TQzgE.jpg"
   }
 };
