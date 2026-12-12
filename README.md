@@ -13,7 +13,7 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 - `videos.js`: verified YouTube titles and local thumbnail paths, keyed by video ID.
 - `style.css`: centralized color tokens, responsive layout, and reduced-motion rules.
 - `images/`: supplied branding, optimized portrait, and project artwork.
-- `resume.pdf`: supplied resume. Replace this file to update it.
+- `resume-applied-ai.pdf`: the resume linked from the site (`PROFILE.resume` in `data.js`). Replace this file to update it.
 
 Tech is the default on every page load. The navigation switch changes all five sections, supports native button keyboard/touch behavior, and reports its state to assistive technology. No audio or video loads automatically. Music links open YouTube.
 
@@ -25,7 +25,7 @@ Reviewed all three supplied archives: the legacy HTML site, the basic HTML/CSS/J
 
 The PDFs contain homepage designs only. Below-the-fold sections and mobile adaptation extend that design. No music CV or separate music portrait was supplied; the same portrait is used and resume access belongs to Tech mode. External destinations are retained from the supplied content; their live availability is not guaranteed.
 
-This is a local review version; it has not been deployed. Upload the root HTML/CSS/JS, images directory, and resume.pdf to any static host. Do not deploy the reference directory.
+This is a local review version; it has not been deployed. Upload the root HTML/CSS/JS, images directory, and resume-applied-ai.pdf to any static host. Do not deploy the reference directory.
 
 ## Validation
 JavaScript syntax checks passed. Browser review covered desktop (1440px) and mobile (390px), keyboard mode switching, fresh-load Tech default, project expansion, image loading, section targets, and console errors. No external link availability audit was performed.
@@ -79,3 +79,22 @@ No changes have been pushed or deployed. Open `index.html` directly after extrac
 - Browser review at 1440px desktop and 390px mobile confirmed three/one-column project layouts without horizontal overflow, all five filter counts (20/9/8/6/7), project dialogs, Enter/Escape and focus restoration, keyboard mode switching, updated mode content, fresh-load Tech default, and working section targets.
 - No browser console errors/warnings or broken loaded images were observed. Video links point to the verified IDs; no iframe/video/audio players autoplay. Existing reduced-motion rules are retained.
 - External repositories and demos were not comprehensively availability-tested. Music Theory Agent's live voice session remains untested.
+
+## December 12, 2026 consolidation
+
+Targeted corrections against the December 11 v19 evidence audit and the published GitHub repositories. The static stack, Tech/Music modes, Tech default, all 20 projects, the experience entries, and all 19 Music tracks are unchanged in structure.
+
+- Links: MAARA now points to the canonical public archive, https://github.com/AparCode/maara-archive (the old `AparCode/maara` link is not publicly reachable). Music Theory Agent links to its public repository.
+- Attribution: Music Theory Agent is described as an individual one-hour AssemblyAI hackathon prototype that required building with Claude. MAARA names the original three-person team. ResoPulse (team of two, with Thomas Vilar), A Certain Convex Hull (team of two, with Evan Prizel), Fibonacci (team of five), OrderUp (team of four) and VisualDove (individual) state team size or individual work on the card.
+- Evidence limits: Kitware separates the COCO fine-tuning exploration from the small-object YOLOX/RT-DETR experiments. Griffiss states 20 images for each of 20 homonyms. The Music-mode XRLive entry no longer attributes MediaPipe integration.
+- Featured projects: FrequencyPrint, MAARA, Mood-y, MyErgBuddy, Music Theory Agent and ResoPulse (six cards fill two rows; mirrors the GitHub profile pins plus computer vision).
+- Accessibility: project cards use their visible text as the accessible name; archive links start with their visible text; profile links are a labelled navigation landmark; inactive mode-switch labels meet 4.5:1 contrast; standalone text links have at least 24px targets. Experience is grouped under Industry, Research and Leadership headings.
+- Portfolio Archive: a note says the earlier versions are design history with out-of-date descriptions.
+
+### Resume
+
+`resume-applied-ai.pdf` now holds the corrected Applied AI master resume (December 12, one page), replacing the December 2 draft at the same path so existing links keep working. The unlinked September `resume.pdf` was removed.
+
+### Validation (local, not deployed)
+
+`node --check` passed for all scripts and `media-manifest.json` parses. Headless Chrome at 1440px, 820px and 390px in both modes: no console errors or failed requests, no horizontal overflow, no broken images or missing anchors, filter counts 20/9/8/6/7, all 20 project dialogs open with Enter and close with Escape with focus returned, and axe-core (WCAG 2.1 A/AA plus best practices) reported no violations. This version has not been deployed, so nothing here is live-validated.

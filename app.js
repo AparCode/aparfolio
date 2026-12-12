@@ -47,8 +47,10 @@
     $('projectDetail').showModal();
     $('projectDetail').scrollTop = 0;
   }
+  // No aria-label: the card's visible text is its accessible name, so speech-input users
+  // can say what they see and screen readers hear the same summary.
   function project(p) {
-    const card = h('button', {class:'project-card', type:'button', 'aria-haspopup':'dialog', 'aria-label':`Read about ${p.title}`},
+    const card = h('button', {class:'project-card', type:'button', 'aria-haspopup':'dialog'},
       h('img', {src:p.thumb, alt:p.thumbAlt || `${p.title} project logo`, class:p.preserveThumb ? 'preserve-artwork' : '', width:60, height:60, loading:'lazy'}),
       h('span', {class:'project-card-copy'},
         h('span', {class:'project-type'}, projectContext(p) + (projectYear(p) ? '' : ' · Date not supplied')),
@@ -77,9 +79,19 @@
     renderProjectGrid();
   }
 
-  function experience(entry) {
-    return h('article', {class:'experience'}, h('div', {}, h('h3', {}, entry.org), h('p', {class:'when'}, entry.when)),
-      h('div', {}, h('h3', {}, entry.role), h('ul', {}, entry.bullets.map(text => h('li', {}, text)))));
+  function experience(entry, level = 'h3') {
+    return h('article', {class:'experience'}, h('div', {}, h(level, {class:'experience-org'}, entry.org), h('p', {class:'when'}, entry.when)),
+      h('div', {}, h('p', {class:'experience-role'}, entry.role), h('ul', {}, entry.bullets.map(text => h('li', {}, text)))));
+  }
+  // Tech mode groups entries under EXPERIENCE_GROUPS headings; music entries stay in Music mode,
+  // so the mixed group is titled by what is actually shown.
+  function experienceGroups(entries) {
+    return EXPERIENCE_GROUPS.map(group => {
+      const items = entries.filter(e => group.kinds.includes(e.kind));
+      if (!items.length) return null;
+      const title = items.every(e => e.kind === 'lead') ? 'Leadership' : group.title;
+      return h('div', {class:'experience-group'}, h('h3', {class:'experience-group-title'}, title), ...items.map(e => experience(e, 'h4')));
+    }).filter(Boolean);
   }
   const musicSkills = [
     {group:'Production',items:['Ableton','Remixing','Mashups']},
@@ -114,8 +126,8 @@
     $('skillsContent').replaceChildren(...(music ? musicSkills : SKILLS).map(s => h('div', {class:'skill-group'},h('h3', {}, s.group),h('p', {}, s.items.join(' · ')))));
     $('experienceTitle').textContent = music ? 'Performance & creative work' : 'Where I’ve contributed';
     const entries = EXPERIENCE.filter(e => music ? e.kind === 'music' : e.kind !== 'music');
-    $('experienceContent').replaceChildren(...(!music ? [h('p', {class:'education'},'Rochester Institute of Technology · B.S. & M.S. in Computer Science · Graduated May 2026')] : []), ...entries.map(experience));
-    if (music) $('experienceContent').append(experience({org:'XRLive: Under the Sea',when:'RIT · Frameless Symposium',role:'Composition & interactive visuals',bullets:['Composed the music and sound effects in Ableton for an underwater-themed interactive projection experience.','Created a fabric-movement effect in TouchDesigner using MediaPipe.']}));
+    $('experienceContent').replaceChildren(...(music ? entries.map(e => experience(e)) : [h('p', {class:'education'},'Rochester Institute of Technology · B.S. & M.S. in Computer Science · Graduated May 2026'), ...experienceGroups(entries)]));
+    if (music) $('experienceContent').append(experience({org:'XRLive: Under the Sea',when:'RIT · Frameless Symposium',role:'Composition & interactive visuals (team project)',bullets:['Composed the music and six categories of sound effects in Ableton for our underwater-themed interactive projection.','Created TouchDesigner fabric and brush simulations; the wider projection, shadow, and ripple systems were team work.']}));
     $('contactIntro').textContent = music ? 'Want to talk about music or creative projects? I’d love to hear from you.' : 'I’m interested in early-career opportunities in AI and software engineering.';
     $('contactLinks').replaceChildren(...(music ? [external('Illumidove on YouTube ↗', PROFILE.youtube)] : [external('GitHub ↗', PROFILE.github),external('LinkedIn ↗', PROFILE.linkedin),link('Resume (PDF) ↗', PROFILE.resume)]));
     if (announce) $('modeStatus').textContent = `${music ? 'Music' : 'Tech'} mode selected. Portfolio content updated.`;
@@ -151,7 +163,8 @@
   $('archiveGrid').replaceChildren(...PORTFOLIO_ARCHIVE.map((entry,i)=>{
     const preview=h('img',{src:entry.image,alt:entry.name+' portfolio screenshot',loading:'lazy',width:1440,height:1000});
     preview.addEventListener('error',()=>preview.replaceWith(h('p',{class:'archive-placeholder'},'Screenshot unavailable')),{once:true});
-    const visit=external('Visit Portfolio ↗',entry.url);visit.className='button';visit.setAttribute('aria-label','Visit '+entry.name+' portfolio (opens in a new tab)');
+    // Visible text starts the accessible name; the version and new-tab note follow for screen readers.
+    const visit=external('Visit Portfolio ↗',entry.url);visit.className='button';visit.append(h('span',{class:'sr-only'},`: ${entry.name} version (opens in a new tab)`));
     return h('article',{class:'archive-card'},preview,h('p',{class:'eyebrow'},String(i+1).padStart(2,'0')),h('h3',{},'Aparfolio: '+entry.name),visit);
   }));
 

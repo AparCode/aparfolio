@@ -8,6 +8,8 @@ const PROFILE = {
   "linkedin": "https://www.linkedin.com/in/aparnaain/",
   "youtube": "https://www.youtube.com/@illumidove",
   "linktree": "https://linktr.ee/illumidove",
+  // Corrected Applied AI master (Dec 12, 2026), published with the owner's approval.
+  // Replace this file to update the resume; keep the path so existing links work.
   "resume": "./resume-applied-ai.pdf"
 };
 
@@ -107,9 +109,9 @@ const PROJECTS = [
       "ai",
       "music"
     ],
-    "context": "Conversational voice AI",
-    "summary": "A voice-interface prototype for music-theory guidance. I built streaming audio, token handling, and browser and desktop interfaces.",
-    "description": "Music Theory Agent explores conversational music-theory and songwriting guidance. I implemented a Python AssemblyAI streaming WebSocket/audio session, a Tkinter interface, and FastAPI token and health endpoints. A browser microphone interface and visualizer use the short-lived token path.",
+    "context": "Individual · One-hour AssemblyAI hackathon",
+    "summary": "A voice-agent prototype for music-theory guidance, built in a one-hour hackathon: streaming audio, short-lived tokens, and desktop and browser interfaces.",
+    "description": "I built Music Theory Agent in June 2026 for a one-hour AssemblyAI hackathon that required building with Claude, so Claude helped write the code. The prototype streams audio through an AssemblyAI Voice Agent WebSocket session from a Python/Tkinter desktop interface. I then moved it to a browser microphone interface and visualizer that uses a FastAPI endpoint for short-lived session tokens.",
     "skills": [
       "Python",
       "AssemblyAI Voice Agent API",
@@ -120,13 +122,13 @@ const PROJECTS = [
     ],
     "thumb": "images/logo/music-theory-agent-logo.png",
     "media": [],
-    "repo": "",
+    "repo": "https://github.com/AparCode/music-theory-assistant",
     "demo": "",
     "metrics": [],
-    "verificationNote": "Source and syntax were checked, but successful end-to-end voice interaction and deployment remain unverified. The browser button issue is unresolved, and typed chat is a placeholder.",
+    "verificationNote": "This is a hackathon prototype. Offline backend tests run in CI, but a full end-to-end voice conversation on the current version is unverified, the browser button issue is unresolved, and typed chat is a placeholder.",
     "thumbAlt": "Music Theory Agent project logo",
     "contributions": [
-      "Implemented streaming audio handling with 24 kHz mono PCM16 input.",
+      "Built streaming audio handling with 24 kHz mono PCM16 input, with Claude assistance as the hackathon required.",
       "Built desktop and browser interface prototypes and a FastAPI endpoint for short-lived session tokens."
     ]
   },
@@ -137,8 +139,8 @@ const PROJECTS = [
       "ai"
     ],
     "context": "Team of 3 · April 2026 – May 2026",
-    "summary": "I extended our team’s repair assistant with BM25, hybrid retrieval, and a small evaluation that showed dense search working best.",
-    "description": "MAARA (Multi-Agent Automated Repair & Refinement Assistant) began as a three-person project exploring agent-based software repair. The team built the planning, retrieval, coding, testing, and debugging workflow; my original contributions were dependency and README/logo updates. After graduation, I built a separate retrieval evaluation extension to compare dense, lexical, and hybrid search.",
+    "summary": "I extended our team’s repair assistant with BM25, hybrid retrieval, and a 20-query evaluation in which dense search ranked best.",
+    "description": "MAARA (Multi-Agent Automated Repair & Refinement Assistant) began as a three-person project with Tabrez Mohamed and Ashish Ubale exploring agent-based software repair. The team built the planning, retrieval, coding, testing, and debugging workflow; my original contributions were dependency and README/logo updates. After graduation, I built a separate retrieval evaluation extension to compare dense, lexical, and hybrid search. The public archive keeps the original team credit and MIT license.",
     "skills": [
       "Python",
       "BM25",
@@ -155,7 +157,7 @@ const PROJECTS = [
         "label": "MAARA demo"
       }
     ],
-    "repo": "https://github.com/AparCode/maara",
+    "repo": "https://github.com/AparCode/maara-archive",
     "demo": "",
     "metrics": [
       "Saved results: dense top-1 19/20, MRR 0.963; BM25 top-1 12/20, MRR 0.727; hybrid top-1 16/20, MRR 0.877.",
@@ -207,7 +209,7 @@ const PROJECTS = [
       "ai",
       "music"
     ],
-    "context": "Solo capstone · January 2026 – May 2026",
+    "context": "Individual capstone · January 2026 – May 2026",
     "summary": "My audio deepfake capstone: testing CNNs, uncovering dataset mismatch, and rebuilding the evaluation around realistic AI covers.",
     "description": "Can a model distinguish real music from an AI-generated vocal cover? For my individual capstone, I trained SimpleCNN, ResNet18, and ResNet34 on Librosa mel spectrograms using PyTorch. Near-perfect initial results failed on realistic AI covers, so I assembled a more representative dataset and retrained the models. I also built a FastAPI/browser inference prototype and presented the project at Imagine RIT’s Interactive Computer Zoo.",
     "skills": [
@@ -254,8 +256,8 @@ const PROJECTS = [
       "apps",
       "ai"
     ],
-    "context": "Hackathon · WiCHacks ’26",
-    "summary": "A team restaurant simulator. I built the Gemini Java client and helped connect generated advice to the JavaFX interface.",
+    "context": "Team of 4 · Hackathon · WiCHacks ’26",
+    "summary": "A team restaurant simulator. I built the Gemini Java client and helped connect generated text to the JavaFX interface.",
     "description": "Our four-person WiCHacks team built OrderUp, a restaurant-management simulator. I implemented the Gemini Java API client, set up Maven, debugged JSON reading, and helped integrate generated text with the JavaFX interface. The team handled the wider simulator and background-task/retry workflow.",
     "skills": [
       "Java",
@@ -372,9 +374,9 @@ const PROJECTS = [
       "music",
       "gfx"
     ],
-    "context": "Computer Animation course",
-    "summary": "A Three.js music visualizer. I built reusable particle bursts and playback controls that turn changes in sound into motion.",
-    "description": "For our Computer Animation project, I implemented ResoPulse’s reusable 200-particle burst system with Three.js BufferGeometry, randomized velocities, intensity-based emission, and frame-delta updates. I also added playback controls and Vite/GitHub Pages configuration. Teammates developed the audio FFT/peak analysis, spline and light animation, and final refinements.",
+    "context": "Team of 2 · Computer Animation course",
+    "summary": "A two-person Three.js music visualizer. I built the reusable particle bursts and playback controls that turn audio peaks into motion.",
+    "description": "For our two-person Computer Animation project, I implemented ResoPulse’s reusable 200-particle burst system with Three.js BufferGeometry, randomized velocities, intensity-based emission, and frame-delta updates. I also added playback controls and Vite/GitHub Pages configuration. My teammate, Thomas Vilar, built most of the app, including the Three.js scene, keyframed path, audio FFT/peak analysis, song upload, control panel, dynamic lighting, and later particle-burst refinements.",
     "skills": [
       "JavaScript",
       "THREE.js",
@@ -403,7 +405,7 @@ const PROJECTS = [
       "music",
       "gfx"
     ],
-    "context": "Global Illumination final project",
+    "context": "Individual · Global Illumination final project",
     "summary": "I built a Python visualizer with 79 frequency-driven bars synchronized to audio-file playback.",
     "description": "VisualDove turns audio-file playback into synchronized visuals using Python, Librosa STFT analysis, NumPy, and Pygame. I built 79 frequency-driven bars for my individual course project. I separately explored triangle intersections, Phong shading, reflection, and transmission in a ray-tracer experiment.",
     "skills": [
@@ -542,9 +544,9 @@ const PROJECTS = [
     "cats": [
       "gfx"
     ],
-    "context": "Computational Geometry course",
+    "context": "Team of 2 · Computational Geometry course",
     "summary": "An interactive geometry tool. I built the initial Jarvis March blueprint, draggable point input, and website.",
-    "description": "For our two-person Computational Geometry project, I wrote an initial Python Jarvis March blueprint and input generator, then built the p5.js canvas, draggable points, and surrounding website. Together, we developed a stepwise hull visualization with pseudocode and affine transformations.",
+    "description": "For our two-person Computational Geometry project, I wrote an initial Python Jarvis March blueprint and input generator, then built the p5.js canvas, draggable points, and surrounding website. My teammate, Evan Prizel, added the matrix transformations and ported the final JavaScript implementation; together, we developed the stepwise hull visualization with pseudocode.",
     "skills": [
       "Python",
       "JavaScript",
@@ -613,7 +615,7 @@ const PROJECTS = [
     "cats": [
       "apps"
     ],
-    "context": "Team project",
+    "context": "Team of 5 · SWEN 261 course project",
     "summary": "A team watch-store prototype. I implemented product updates, registration, and navigation/UI styling.",
     "description": "Our five-person team built Fibonacci over four sprints with an Angular/TypeScript frontend and Java/Spring Boot REST backend using DAO-based JSON persistence. My contributions covered product-update and registration functionality, plus navigation and UI styling with Angular Bootstrap.",
     "skills": [
@@ -630,7 +632,7 @@ const PROJECTS = [
     "repo": "https://github.com/AparCode/fibonacci",
     "demo": "",
     "metrics": [],
-    "verificationNote": "This was a course prototype, not a production commerce system. Authentication and payment handling were not production-ready."
+    "verificationNote": "This was a course prototype, not a production commerce system. Authentication and payment handling were not production-ready. The public repository now runs the backend and Angular test suites in GitHub Actions; the coverage figures in our design document are team-reported course results."
   },
   {
     "id": "areyousocialdistancing",
@@ -729,7 +731,7 @@ const EXPERIENCE = [
     "where": "Carrboro, NC",
     "logo": "images/logo/kitware-logo.png",
     "bullets": [
-      "Fine-tuned YOLOX and implemented/trained an RT-DETR pipeline to investigate object detection with PyTorch.",
+      "Fine-tuned YOLOX on COCO to investigate model integration, then trained YOLOX and implemented/trained an RT-DETR pipeline on a small-object detection dataset with PyTorch.",
       "Debugged data, annotation, and trainer issues; used TensorBoard and GPU training workflows to inspect experiments.",
       "Compared selected predictions with ground-truth annotations to understand detection errors and model behavior."
     ]
@@ -742,7 +744,7 @@ const EXPERIENCE = [
     "where": "Rome, NY",
     "logo": "images/logo/griffiss-logo.png",
     "bullets": [
-      "Designed experiments exploring how pretrained CLIP RN50 and ViT-L/14 embeddings represent visually ambiguous homonyms.",
+      "Collected 20 images for each of 20 English homonyms and designed experiments exploring how pretrained CLIP RN50 and ViT-L/14 embeddings represent visually ambiguous meanings.",
       "Compared image-to-image and image-to-text cosine similarities using NumPy and Matplotlib heatmaps.",
       "Observed clearer image-to-image similarity structure and ambiguity in text prompts; documented qualitative findings without claiming classification accuracy or model equivalence."
     ]

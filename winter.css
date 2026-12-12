@@ -20,3 +20,15 @@ body:before{background:linear-gradient(165deg,var(--bg),var(--wash));z-index:-2}
 @media(max-width:650px){.hero{grid-template-columns:1fr;min-height:auto;padding-block:35px 65px}.portrait{margin:20px 0;max-width:250px}.profile-links{justify-content:center;gap:10px 20px;font-size:13px}.archive-grid{grid-template-columns:1fr}.project-card{padding:22px 18px}.site-header nav a{font-size:16px}.brand{font-size:25px;padding-inline:4%}.section{padding-block:50px}}
 
 .portrait:before{background:url("images/snowflake.svg") center/contain no-repeat;clip-path:none}
+
+/* December 12 consolidation: accessibility and hierarchy refinements. */
+/* Inactive mode label keeps a visible dimmed state but meets 4.5:1 contrast; the thumb shows state. */
+.mode-label{opacity:.8}.mode-switch[aria-checked=false] .tech-label,.mode-switch[aria-checked=true] .music-label{text-decoration:underline;text-underline-offset:3px}
+/* At least 24px pointer targets for standalone text links. */
+.text-link,.track-listen,footer a{display:inline-block;padding-block:4px}
+/* Experience grouped by Industry, Research and Leadership. */
+.experience-group+.experience-group{margin-top:40px}
+.experience-group-title{font:400 clamp(24px,2.4vw,30px)/1.3 var(--display);margin:0 0 4px}
+.experience .experience-org{font-size:20px;line-height:1.4;margin:0 0 10px}
+.experience .experience-role{color:var(--ink);font-size:20px;font-weight:700;line-height:1.4;margin:0 0 10px}
+.archive-note{color:var(--muted);font-size:14px;max-width:660px}

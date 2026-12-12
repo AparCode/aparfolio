@@ -18,7 +18,7 @@
       "id": "musictheoryagent",
       "cover": "images/logo/music-theory-agent-logo.png",
       "media": [],
-      "repo": "",
+      "repo": "https://github.com/AparCode/music-theory-assistant",
       "demo": ""
     },
     {
@@ -31,7 +31,7 @@
           "label": "MAARA demo"
         }
       ],
-      "repo": "https://github.com/AparCode/maara",
+      "repo": "https://github.com/AparCode/maara-archive",
       "demo": ""
     },
     {

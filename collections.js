@@ -5,4 +5,6 @@ const PORTFOLIO_ARCHIVE = [
   {name:'Basic', url:'https://aparcode.github.io/aparfolio-basic/', image:'images/archive/basic.jpg'},
   {name:'Neon', url:'https://aparcode.github.io/aparfolio-neon/', image:'images/archive/neon.jpg'}
 ];
-const FEATURED_IDS = ['maara','moody','frequencyprint','virtualcloset','artsonna'];
+// Six cards fill two desktop rows. Strongest individual work first, then AI/retrieval,
+// audio ML, computer vision, voice AI and a live graphics demo (mirrors the GitHub pins).
+const FEATURED_IDS = ['frequencyprint','maara','moody','myergbuddy','musictheoryagent','resopulse'];
