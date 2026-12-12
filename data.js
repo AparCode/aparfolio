@@ -42,12 +42,13 @@ const PROJECTS = [
       "apps"
     ],
     "context": "Team of 4 · August–October 2026 — Completed",
-    "summary": "A collaborative creative-platform prototype for portfolios, collaboration, and creator discovery. Selected for the NYU Leslie Startup Bootcamp.",
-    "description": "Artsonna is a creative-platform prototype I worked on with a four-person team. We explored how creators can share portfolios, find collaborators, and discover each other’s work. I used Base44 and prompt engineering to help iterate the product experience. The project brings together my interests in creative technology and entrepreneurship, and was selected for the NYU Leslie Startup Bootcamp.",
+    "summary": "From my Base44 portfolio prototype to a four-person creative marketplace project selected for the NYU Leslie Startup Bootcamp.",
+    "description": "Artsonna grew out of two stages of creative-product exploration. I independently directed an AI-assisted Base44 prototype, first called PersonaFolio / Atelier, around identity, aesthetics, and portfolio inputs. I later joined a four-person team developing Artsonna, a creative marketplace prototype selected for the NYU Leslie Startup Bootcamp.",
     "skills": [
       "Base44",
-      "Prompt Engineering",
-      "Rapid Prototyping"
+      "Product Requirements",
+      "AI-assisted Prototyping",
+      "Design Iteration"
     ],
     "thumb": "images/logo/artsonna-logo.png",
     "media": [],
@@ -56,13 +57,14 @@ const PROJECTS = [
     "metrics": [],
     "date": "August–October 2026 — Completed",
     "contributions": [
-      "Collaborated with a four-person team on the creative-platform prototype.",
-      "Used Base44 and prompt engineering to iterate the product experience."
+      "Defined the original prototype’s requirements and identity/aesthetic onboarding, including portfolio and social inputs.",
+      "Iterated the design through Base44 prompts and requested back navigation and YouTube integration."
     ],
     "outcomes": [
       "Selected for the NYU Leslie Startup Bootcamp."
     ],
-    "thumbAlt": "Artsonna project logo"
+    "thumbAlt": "Artsonna project logo",
+    "verificationNote": "The later React/Vite/Tailwind marketplace was a team implementation. My independently attributable work is the earlier prototype direction; neither stage is presented as a production deployment."
   },
   {
     "id": "gravityplaybook",
@@ -73,7 +75,7 @@ const PROJECTS = [
     "context": "Team of 4 · WNBA Mini Data Jam · October 2026",
     "date": "October 2026",
     "summary": "A four-person WNBA analytics project exploring player positioning and defensive attention. I contributed presentation design, technical storytelling, and analysis discussions.",
-    "description": "The Gravity Playbook was a four-person sports analytics project for the WNBA Mini Data Jam in October 2026. We explored WNBA player positioning and the Gravity metric, which represents defensive attention. The team used AWS Kiro during development. My primary contributions were presentation design, technical storytelling, and collaborative data-analysis discussions.",
+    "description": "For the WNBA Mini Data Jam, our four-person team explored player positioning and defensive attention through six court zones and five-player assignments. I focused on presentation design, technical storytelling, and collaborative analysis discussions. The team used AWS Kiro during development.",
     "skills": [
       "AWS Kiro"
     ],
@@ -94,7 +96,8 @@ const PROJECTS = [
     "media": [],
     "repo": "",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "The analysis was exploratory; I did not implement the model or establish causal effects on game outcomes."
   },
   {
     "id": "musictheoryagent",
@@ -105,20 +108,27 @@ const PROJECTS = [
       "music"
     ],
     "context": "Conversational voice AI",
-    "summary": "A conversational voice-AI project exploring music-theory and songwriting guidance with AssemblyAI and FastAPI.",
-    "description": "Music Theory Agent is a conversational voice-AI project focused on music-theory and songwriting guidance. It involves the AssemblyAI Voice Agent API and FastAPI, bringing together my interests in conversational AI, voice interfaces, and music technology. The source includes a browser voice interface and a FastAPI endpoint for short-lived AssemblyAI tokens.",
+    "summary": "A voice-interface prototype for music-theory guidance. I built streaming audio, token handling, and browser and desktop interfaces.",
+    "description": "Music Theory Agent explores conversational music-theory and songwriting guidance. I implemented a Python AssemblyAI streaming WebSocket/audio session, a Tkinter interface, and FastAPI token and health endpoints. A browser microphone interface and visualizer use the short-lived token path.",
     "skills": [
+      "Python",
       "AssemblyAI Voice Agent API",
+      "WebSockets",
       "FastAPI",
-      "Voice AI"
+      "Tkinter",
+      "JavaScript"
     ],
     "thumb": "images/logo/music-theory-agent-logo.png",
     "media": [],
     "repo": "https://github.com/AparCode/music-theory-assistant",
     "demo": "",
     "metrics": [],
-    "verificationNote": "Live voice interaction and project completion have not yet been verified.",
-    "thumbAlt": "Music Theory Agent project logo"
+    "verificationNote": "Source and syntax were checked, but successful end-to-end voice interaction and deployment remain unverified. The browser button issue is unresolved, and typed chat is a placeholder.",
+    "thumbAlt": "Music Theory Agent project logo",
+    "contributions": [
+      "Implemented streaming audio handling with 24 kHz mono PCM16 input.",
+      "Built desktop and browser interface prototypes and a FastAPI endpoint for short-lived session tokens."
+    ]
   },
   {
     "id": "maara",
@@ -127,17 +137,15 @@ const PROJECTS = [
       "ai"
     ],
     "context": "Team of 3 · April 2026 – May 2026",
-    "summary": "I co-developed a five-agent pipeline that retrieves code, proposes fixes, and checks its work.",
-    "description": "MAARA helps repair software using locally served language models. In our team of three, I co-developed the five-agent pipeline and worked on code retrieval and evaluation. The system plans a repair, validates the plan, retrieves relevant code, generates a fix, and critiques the result before trying again when needed. Our strongest reported few-shot setup reached 100% pass@1, with a 13-point gain associated with the strategy/evaluator gate.",
+    "summary": "I extended our team’s repair assistant with BM25, hybrid retrieval, and a small evaluation that showed dense search working best.",
+    "description": "MAARA (Multi-Agent Automated Repair & Refinement Assistant) began as a three-person project exploring agent-based software repair. The team built the planning, retrieval, coding, testing, and debugging workflow; my original contributions were dependency and README/logo updates. After graduation, I built a separate retrieval evaluation extension to compare dense, lexical, and hybrid search.",
     "skills": [
       "Python",
-      "Ollama",
-      "LangChain",
-      "RAG",
+      "BM25",
+      "Reciprocal Rank Fusion",
+      "Retrieval Evaluation",
       "ChromaDB",
-      "Qdrant",
-      "LLM Agents",
-      "Evaluation"
+      "Ollama"
     ],
     "thumb": "images/logo/maara-logo.png",
     "media": [
@@ -150,11 +158,14 @@ const PROJECTS = [
     "repo": "https://github.com/AparCode/maara",
     "demo": "",
     "metrics": [
-      "20-query retrieval benchmark across 29 source-code chunks",
-      "Dense retrieval ranked the relevant chunk first for 19/20 queries",
-      "Dense MRR 0.963 vs. hybrid RRF 0.877 vs. BM25 0.727",
-      "Strongest reported few-shot setup reached 100% pass@1 with a 13-point gain associated with the strategy/evaluator gate."
-    ]
+      "Saved results: dense top-1 19/20, MRR 0.963; BM25 top-1 12/20, MRR 0.727; hybrid top-1 16/20, MRR 0.877.",
+      "All three methods returned a relevant result in the top five for 20/20 queries."
+    ],
+    "contributions": [
+      "Reused the existing function extraction and index, then implemented pure-Python BM25 and reciprocal rank fusion (RRF).",
+      "Compared ChromaDB/Ollama dense retrieval with BM25 and hybrid search over 20 queries and 29 source-code chunks."
+    ],
+    "verificationNote": "Relevance meant any chunk from the expected buggy file, not the exact faulty function. Dense search outperformed hybrid on this small benchmark; it does not establish improved repair success or broader generalization."
   },
   {
     "id": "moody",
@@ -164,18 +175,16 @@ const PROJECTS = [
       "music"
     ],
     "context": "Team of 3 · March 2026 – May 2026",
-    "summary": "Music recommendations from a voice recording. I worked on the audio features, models, and app.",
-    "description": "Mood-y takes a voice recording, detects an emotion, and recommends music to match. In our team of three, I co-developed the system from acoustic features to the FastAPI/React application. I extracted 112-dimensional features with Librosa and compared SVM and Random Forest classifiers across eight RAVDESS emotions. Our best SVM configuration reached 91.7% accuracy and 0.916 F1 on the project evaluation.",
+    "summary": "A team voice-to-music recommender. I built SVM and CNN experiments and concurrent model-training workflows.",
+    "description": "Mood-y uses a voice recording to predict an emotion and suggest music. Our three-person team combined 112 Librosa features, eight RAVDESS emotion labels, and a FastAPI/React app with content-based music ranking. My work focused on the SVM notebook, a CNN experiment, and concurrent SVM/Random Forest training and evaluation; initial feature extraction, the Random Forest model, and full-stack integration were teammate contributions.",
     "skills": [
       "Python",
-      "Librosa",
       "scikit-learn",
       "SVM",
-      "Random Forest",
-      "RAVDESS",
-      "FastAPI",
-      "React",
-      "Audio ML"
+      "CNN Experiments",
+      "ProcessPoolExecutor",
+      "Librosa",
+      "FastAPI / React (team)"
     ],
     "thumb": "images/logo/moody-logo.png",
     "media": [
@@ -188,9 +197,14 @@ const PROJECTS = [
     "repo": "https://github.com/sadhvikoli/voice-mood-music-recommender",
     "demo": "",
     "metrics": [
-      "112-dimensional acoustic features",
-      "Best SVM: 91.7% accuracy and 0.916 F1 across eight RAVDESS emotions"
-    ]
+      "Main team-reported SVM evaluation: 91.67% accuracy and 0.9162 F1 across eight emotion labels."
+    ],
+    "contributions": [
+      "Implemented SVM experiments and explored a CNN approach.",
+      "Used ProcessPoolExecutor to run two model-training/evaluation jobs concurrently, with up to eight workers; no speedup was measured."
+    ],
+    "skillsLabel": "Personal work and team stack",
+    "verificationNote": "These are historical project results, not a claim of the best configuration or real-world performance. The random split was not actor-disjoint, some notebooks had preprocessing leakage, and recommendation quality was not validated."
   },
   {
     "id": "frequencyprint",
@@ -200,16 +214,16 @@ const PROJECTS = [
       "music"
     ],
     "context": "Solo capstone · January 2026 – May 2026",
-    "summary": "My audio deepfake capstone: testing CNNs, finding misleading results, and rebuilding the evaluation.",
-    "description": "Can an audio model distinguish real music from an AI-generated cover? For my solo capstone, I tested SimpleCNN, ResNet18, and ResNet34 on spectrograms. The first results looked almost perfect, but the models failed on realistic AI covers. I investigated the datasets and redesigned the evaluation using real music and AI-cover data. The best realistic accuracy was 61.5%. That result gave me a much more useful understanding of the problem than the initial 99–100% accuracy.",
+    "summary": "My audio deepfake capstone: testing CNNs, uncovering dataset mismatch, and rebuilding the evaluation around realistic AI covers.",
+    "description": "Can a model distinguish real music from an AI-generated vocal cover? For my individual capstone, I trained SimpleCNN, ResNet18, and ResNet34 on Librosa mel spectrograms using PyTorch. Near-perfect initial results failed on realistic AI covers, so I assembled a more representative dataset and retrained the models. I also built a FastAPI/browser inference prototype and presented the project at Imagine RIT’s Interactive Computer Zoo.",
     "skills": [
       "Python",
       "PyTorch",
       "Librosa",
-      "Spectrograms",
+      "Mel Spectrograms",
       "CNNs",
-      "ResNet18",
-      "ResNet34",
+      "ResNet18 / ResNet34",
+      "FastAPI",
       "Model Evaluation"
     ],
     "thumb": "images/logo/frequencyprint-logo.png",
@@ -228,9 +242,15 @@ const PROJECTS = [
     "demo": "https://aparcode.github.io/frequency-print/",
     "repo": "https://github.com/AparCode/frequency-print",
     "metrics": [
-      "Initial 99–100% accuracy did not generalize to realistic AI covers",
-      "After redesigning evaluation, best realistic accuracy was 61.5%"
-    ]
+      "Revised-data results — SimpleCNN: accuracy 53.8%, F1 0.400, AUC 0.472.",
+      "ResNet18: accuracy 46.2%, F1 0.364, AUC 0.444.",
+      "ResNet34: accuracy 61.5%, F1 0.286, AUC 0.444."
+    ],
+    "contributions": [
+      "Implemented preprocessing for 32 kHz mono audio and 10-second clips, model training, and evaluation.",
+      "Investigated dataset mismatch and overfitting, then tested real music against AI-cover examples."
+    ],
+    "verificationNote": "The highest revised accuracy came with weak F1 and AUC; this was not a reliable detector. The datasets changed, so these results are not an improvement on the same test set. Demo scores are not calibrated confidence, and live inference is unverified."
   },
   {
     "id": "orderup",
@@ -241,8 +261,8 @@ const PROJECTS = [
       "ai"
     ],
     "context": "Hackathon · WiCHacks ’26",
-    "summary": "A restaurant simulator for WiCHacks ’26. I helped connect Gemini to the Java UI.",
-    "description": "For WiCHacks ’26, our team built OrderUp, a restaurant simulator where players customize menus, review financial metrics, and decide how to grow their business. I helped integrate the Gemini API into the Java-based interface so the simulator could use AI in its business-decision workflow.",
+    "summary": "A team restaurant simulator. I built the Gemini Java client and helped connect generated advice to the JavaFX interface.",
+    "description": "Our four-person WiCHacks team built OrderUp, a restaurant-management simulator. I implemented the Gemini Java API client, set up Maven, debugged JSON reading, and helped integrate generated text with the JavaFX interface. The team handled the wider simulator and background-task/retry workflow.",
     "skills": [
       "Java",
       "JavaFX",
@@ -276,7 +296,12 @@ const PROJECTS = [
     ],
     "repo": "https://github.com/Lilly-Rowland/OrderUp",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "contributions": [
+      "Implemented and debugged the API request and bundled-menu JSON workflow.",
+      "Connected generated text to the JavaFX UI with the team."
+    ],
+    "verificationNote": "Prompts used the bundled menu catalog, not live player finances or business state. The prototype does not provide validated personalized business advice."
   },
   {
     "id": "underthesea",
@@ -287,14 +312,14 @@ const PROJECTS = [
       "music"
     ],
     "context": "RIT Frameless Symposium",
-    "summary": "I made a motion-responsive fabric effect and composed the music for our underwater XR demo.",
-    "description": "For RIT’s Frameless Symposium, our XRLive team created underwater-themed visuals that respond to motion and run as projected effects. My main contribution was a resizable fabric-movement effect in TouchDesigner using its MediaPipe extension. I tested it on the Wegmans Theater projector and composed the music and sound effects in Ableton. It was a chance to work on both the visuals and the sound of the experience.",
+    "summary": "I created TouchDesigner fabric and brush effects, explored webcam input, and composed audio for our underwater XR showcase.",
+    "description": "Our XRLive team created underwater-themed projected visuals for the November 2025 Frameless XR Showcase. I developed TouchDesigner fabric and brush simulations, iterated shape and smoke effects, and explored an early OpenCV webcam prototype. I also composed music and six categories of sound effects in Ableton.",
     "skills": [
       "TouchDesigner",
-      "MediaPipe",
-      "Azure Kinect",
-      "Real-Time Projection",
-      "Ableton"
+      "OpenCV",
+      "Interactive Visuals",
+      "Ableton",
+      "Sound Design"
     ],
     "thumb": "images/logo/underthesea-logo.png",
     "media": [
@@ -311,7 +336,8 @@ const PROJECTS = [
     ],
     "repo": "https://github.com/alf9310/XRLive-VIP-Fall-2025",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "The wider projection, shadow, and ripple systems were team work. Exact tracking-system integration and performance were not independently verified as my contributions."
   },
   {
     "id": "virtualcloset",
@@ -322,21 +348,15 @@ const PROJECTS = [
       "apps"
     ],
     "context": "Hackathon · HACK.COMS ’25",
-    "summary": "A collaborative wardrobe assistant with Gemini-powered outfit suggestions. I developed the closet-page interface and integrated it with the backend.",
-    "description": "For HACK.COMS ’25, our team built VirtualCloset, an AI wardrobe assistant with Gemini-powered outfit suggestions. I developed the closet-page interface, integrated JavaFX frontend functionality with the Python/FastAPI backend, and debugged asynchronous interactions. The collaborative project also used SQLite to support the wardrobe application.",
+    "summary": "A team wardrobe-assistant prototype. I built JavaFX/FXML frontend scaffolding, the closet interface, and navigation.",
+    "description": "Our four-person HACK.COMS team explored Gemini-powered outfit suggestions with a JavaFX frontend and Python/FastAPI backend. I implemented frontend scaffolding, the closet-page interface, and navigation, and participated in collaborative integration debugging. A teammate completed the final frontend/backend connection.",
     "skills": [
       "Java",
       "JavaFX",
-      "Python",
-      "FastAPI",
-      "Google Gemini API",
+      "FXML",
       "Maven",
-      "SQLite",
-      "Pandas",
-      "Pydantic",
-      "SQLAlchemy",
-      "Uvicorn",
-      "XML"
+      "FastAPI / Gemini (team)",
+      "SQLite / SQLAlchemy (team)"
     ],
     "thumb": "images/logo/virtualcloset-logo.png",
     "media": [],
@@ -344,10 +364,11 @@ const PROJECTS = [
     "demo": "",
     "metrics": [],
     "contributions": [
-      "Developed the closet-page interface.",
-      "Integrated JavaFX frontend functionality with the Python/FastAPI backend.",
-      "Debugged asynchronous interactions."
-    ]
+      "Built JavaFX/FXML UI scaffolding, closet-page controls, and navigation.",
+      "Worked with teammates on integration and debugging."
+    ],
+    "skillsLabel": "Personal work and team stack",
+    "verificationNote": "The closet CRUD API was backend-only; the UI and login retained placeholders. The prototype did not implement genuine authentication or user isolation."
   },
   {
     "id": "resopulse",
@@ -358,8 +379,8 @@ const PROJECTS = [
       "gfx"
     ],
     "context": "Computer Animation course",
-    "summary": "A Three.js music visualizer. I built the particle system that bursts at frequency peaks.",
-    "description": "For a Computer Animation course, we built ResoPulse, a Three.js visualizer that responds to audio peaks with high-intensity effects. I architected the particle system so particles explode from objects when the music reaches a frequency peak. I enjoyed turning changes in sound into something you can see.",
+    "summary": "A Three.js music visualizer. I built reusable particle bursts and playback controls that turn changes in sound into motion.",
+    "description": "For our Computer Animation project, I implemented ResoPulse’s reusable 200-particle burst system with Three.js BufferGeometry, randomized velocities, intensity-based emission, and frame-delta updates. I also added playback controls and Vite/GitHub Pages configuration. Teammates developed the audio FFT/peak analysis, spline and light animation, and final refinements.",
     "skills": [
       "JavaScript",
       "THREE.js",
@@ -377,7 +398,8 @@ const PROJECTS = [
     ],
     "demo": "https://aparcode.github.io/resopulse/",
     "repo": "https://github.com/AparCode/resopulse",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "Audio peaks drove visual effects; this was not a machine-learning or BPM-detection system. No frame-rate benchmark was measured."
   },
   {
     "id": "visualdove",
@@ -388,32 +410,33 @@ const PROJECTS = [
       "gfx"
     ],
     "context": "Global Illumination final project",
-    "summary": "I built a Python engine that analyzes audio frequencies and draws visuals in sync with the music.",
-    "description": "For my Global Illumination final, I built VisualDove, an interactive audio-visual engine in Python. Librosa analyzes the audio frequencies, and PyGame renders visuals synchronized to the sound. I used NumPy and PIL alongside them to build the engine.",
+    "summary": "I built a Python visualizer with 79 frequency-driven bars synchronized to audio-file playback.",
+    "description": "VisualDove turns audio-file playback into synchronized visuals using Python, Librosa STFT analysis, NumPy, and Pygame. I built 79 frequency-driven bars for my individual course project. I separately explored triangle intersections, Phong shading, reflection, and transmission in a ray-tracer experiment.",
     "skills": [
       "Python",
       "Librosa",
-      "PyGame",
-      "NumPy",
-      "PIL"
+      "STFT",
+      "Pygame",
+      "NumPy"
     ],
     "thumb": "images/logo/visualdove-logo.png",
     "media": [],
     "repo": "https://github.com/AparCode/visual-dove",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "The ray tracer was not integrated into the visualizer. The final visualizer used file playback, not a live microphone or a complete global-illumination pipeline."
   },
   {
     "id": "virtualkaraoke",
     "date": "January–May 2025",
-    "title": "Virtual Karaoke",
+    "title": "XRLive: The Return of Virtual Karaoke",
     "cats": [
       "gfx",
       "music"
     ],
     "context": "Imagine RIT 2025",
-    "summary": "An Imagine RIT motion-capture exhibit. I helped test the avatars, animations, and live performance.",
-    "description": "Our Virtual Karaoke exhibit at Imagine RIT 2025 used motion capture to make avatars mirror live performers. On the motion-capture sub-team, I tested RADICAL Motion with Unreal Engine and created and imported ReadyPlayerMe avatars. I investigated facial morph-target and audio-motion synchronization issues, explored avatar switching with Blueprints, and helped test and present the exhibit.",
+    "summary": "I worked on avatar import, facial retargeting, and synchronization testing for our live motion-capture exhibit.",
+    "description": "For XRLive’s 2025 Virtual Karaoke exhibit, I imported a Ready Player Me test avatar into Unreal Engine, worked with RADICAL Motion, and investigated eye/mouth morph-target retargeting and audio-motion synchronization. I explored Blueprint avatar selection and collaborated through Perforce and exhibit testing.",
     "skills": [
       "Unreal Engine",
       "RADICAL Motion",
@@ -432,7 +455,8 @@ const PROJECTS = [
     ],
     "repo": "",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "Manual avatar selection was used; automatic switching remained unfinished, with drift and complex-pose limitations still present."
   },
   {
     "id": "myergbuddy",
@@ -442,8 +466,8 @@ const PROJECTS = [
       "ai"
     ],
     "context": "Hackathon · WiCHacks 2025",
-    "summary": "A rowing-posture coach. I co-built pose checks using joint angles and body landmarks.",
-    "description": "For WiCHacks 2025, we built MyErgBuddy to give rowers real-time feedback on their posture. I co-developed the computer-vision pipeline with MediaPipe pose landmarks, calculated joint angles and positions, and defined checks for catch and finish postures. I also helped connect calibration, timing, movement sequence logic, and feedback in Streamlit.",
+    "summary": "A team rowing-feedback prototype. I implemented landmark comparisons, modular pose checks, and Streamlit guidance.",
+    "description": "For WiCHacks 2025, our three-person team used pretrained MediaPipe Pose and OpenCV to explore rowing-form feedback. I implemented horizontal landmark ordering and comparisons, modular pose-check code, and Streamlit guidance. The team’s broader workflow used geometric joint angles, hip-position calibration, and on-frame feedback.",
     "skills": [
       "Python",
       "MediaPipe",
@@ -462,7 +486,8 @@ const PROJECTS = [
     ],
     "repo": "https://github.com/Lilly-Rowland/WiCHacks2025",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "This was a geometric feedback prototype, not a custom-trained pose model or validated coaching system. Camera viewpoint and landmark visibility affect the checks; the sequence experiment was not integrated."
   },
   {
     "id": "brickstein",
@@ -472,20 +497,23 @@ const PROJECTS = [
       "ai"
     ],
     "context": "Hackathon · BrickHack 11",
-    "summary": "Our team built a math tutor that accepts voice or chat and generates visual explanation videos.",
-    "description": "At BrickHack 11, our team built BrickStein, a multimodal math-tutor prototype. The workflow accepts voice or chat, captures and auto-crops highlighted screen regions, checks math reasoning, and generates visual explanation videos. We used Google Chirp, OpenCV, GPT models, and Manim to put the workflow together.",
+    "summary": "A team multimodal math tutor. I worked on screenshot cropping, image summarization, and LLM image input.",
+    "description": "At BrickHack 11, our three-person team prototyped a math tutor combining image input, reasoning, and generated visual explanations. I implemented image summarization and the OpenCV rectangle/crop workflow, debugged screenshot handling, and added sample problems and README documentation. The team used LangGraph/GPT-4o, Streamlit/Flask, and Manim with text-to-speech.",
     "skills": [
-      "Google Chirp",
+      "Python",
       "OpenCV",
-      "GPT Models",
-      "Manim",
-      "Multimodal AI"
+      "LLM Image Input",
+      "GPT-4o / LangGraph (team)",
+      "Manim (team)",
+      "Streamlit / Flask (team)"
     ],
     "thumb": "images/logo/brickstein-logo.png",
     "media": [],
     "repo": "https://github.com/Gunoo1/BrickStein",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "skillsLabel": "Personal work and team stack",
+    "verificationNote": "Textbook RAG remained a future idea. The full workflow has not been independently reproduced."
   },
   {
     "id": "securecheckup",
@@ -495,22 +523,23 @@ const PROJECTS = [
       "apps"
     ],
     "context": "Hackathon · HACK.COMS 2024",
-    "summary": "I co-built a platform for inspecting demographic gaps in healthcare datasets.",
-    "description": "At HACK.COMS 2024, we built Secure Checkup to help people inspect demographic representation disparities in healthcare datasets. I co-developed the platform, working across the Oracle PL/SQL database, Python REST/JSON API, JavaScript frontend, and Tableau visualizations.",
+    "summary": "A healthcare-data exploration prototype. I built a Flask JSON API proof of concept and SQL database helpers.",
+    "description": "Our three-person HACK.COMS team explored demographic representation in healthcare datasets. I implemented a Flask JSON API proof of concept and mysql.connector database helpers. Teammates worked on the Oracle schema, Excel export workflow, Tableau charts, and static site.",
     "skills": [
-      "Oracle PL/SQL",
       "Python",
-      "REST API",
-      "JSON",
-      "JavaScript",
-      "HTML/CSS",
-      "Tableau"
+      "Flask",
+      "JSON APIs",
+      "SQL",
+      "mysql.connector",
+      "Oracle / Tableau (team)"
     ],
     "thumb": "images/logo/securecheckup-logo.png",
     "media": [],
     "repo": "https://github.com/Szheng25/SecureCheckup",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "skillsLabel": "Personal work and team stack",
+    "verificationNote": "The archived API was not integrated with healthcare data. The prototype did not establish clinical validity, fairness, compliance, or production security."
   },
   {
     "id": "acertainconvexhull",
@@ -520,20 +549,21 @@ const PROJECTS = [
       "gfx"
     ],
     "context": "Computational Geometry course",
-    "summary": "An interactive geometry tool. I built the point-input features and much of the website.",
-    "description": "For Computational Geometry, we built an interactive site that lets users add points and manipulate matrices to form convex hulls, including with Jarvis’s March. I implemented the user-input features and much of the surrounding website using JavaScript, HTML, CSS, JSON, and p5.js.",
+    "summary": "An interactive geometry tool. I built the initial Jarvis March blueprint, draggable point input, and website.",
+    "description": "For our two-person Computational Geometry project, I wrote an initial Python Jarvis March blueprint and input generator, then built the p5.js canvas, draggable points, and surrounding website. Together, we developed a stepwise hull visualization with pseudocode and affine transformations.",
     "skills": [
+      "Python",
       "JavaScript",
-      "HTML",
-      "CSS",
-      "JSON",
-      "p5.js"
+      "p5.js",
+      "HTML / CSS",
+      "Computational Geometry"
     ],
     "thumb": "images/logo/acertainconvexhull-logo.png",
     "media": [],
     "demo": "https://aparcode.github.io/acertainconvexhull/",
     "repo": "https://github.com/AparCode/acertainconvexhull",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "Limited algorithm checks covered triangle and square inputs. Collinear points could leave redundant hull vertices; no speedup was measured."
   },
   {
     "id": "echoflower",
@@ -543,8 +573,8 @@ const PROJECTS = [
       "gfx"
     ],
     "context": "Computer Graphics final",
-    "summary": "I recreated Undertale’s Echo Flower scene with WebGPU, from the environment to the player.",
-    "description": "For my Computer Graphics final, I recreated the Echo Flower scene from Undertale using WebGPU and JavaScript. I built the environment, flowers, grass, and player to bring the scene into a 3D graphics project.",
+    "summary": "A two-person WebGPU scene project. I developed procedural flowers and worked on color, texture, and terrain experiments.",
+    "description": "For our Computer Graphics final, I worked on an Undertale-inspired Echo Flower scene using JavaScript and WebGPU. My contributions included L-system-inspired flower generation and debugging, early character work, color/texture integration, and terrain/path experiments. The final scene also used teammate-created terrain and a third-party character mesh.",
     "skills": [
       "JavaScript",
       "WebGPU",
@@ -554,7 +584,8 @@ const PROJECTS = [
     "media": [],
     "repo": "https://github.com/jltlm/echo-flower-scene",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "Placement and camera behavior remained incomplete. The final terrain and character mesh were not my original assets."
   },
   {
     "id": "spotiphy",
@@ -565,8 +596,8 @@ const PROJECTS = [
       "apps"
     ],
     "context": "Principles of Data Management",
-    "summary": "A PostgreSQL music app. I wrote and debugged SQL for accounts, playlists, and music discovery.",
-    "description": "For Principles of Data Management, our team built Spotiphy, a music application backed by PostgreSQL. I used Python and psycopg2 to write and debug SQL for accounts, playlists, listening history, search, social features, and discovery, including top-artist and top-genre queries.",
+    "summary": "A team PostgreSQL music catalog. I built CLI updates and SQL queries for collections, artist rankings, and genre releases.",
+    "description": "Our four-person team built Spotiphy, a relational music catalog with social features, collections, and rule-based recommendations. I updated the Python/PostgreSQL CLI and login flow, implemented collection counts and top-ten artist rankings, and wrote a top-five genre query by album-release month.",
     "skills": [
       "Python",
       "PostgreSQL",
@@ -578,7 +609,8 @@ const PROJECTS = [
     "media": [],
     "repo": "https://github.com/BuxoGabriel/Spotiphy",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "The genre query counted releases, not listening popularity. This was a database course prototype, not a streaming service or learned recommendation model; authentication and combined queries had limitations."
   },
   {
     "id": "fibonacci",
@@ -588,22 +620,23 @@ const PROJECTS = [
       "apps"
     ],
     "context": "Team project",
-    "summary": "A team-built watch store. I implemented product updates, registration, and parts of the UI.",
-    "description": "Fibonacci is a watch e-commerce application our team built with a Java/Spring backend and an Angular/TypeScript frontend. I implemented the update-product functionality and user-registration class, and formatted website elements including the navigation bar.",
+    "summary": "A team watch-store prototype. I implemented product updates, registration, and navigation/UI styling.",
+    "description": "Our five-person team built Fibonacci over four sprints with an Angular/TypeScript frontend and Java/Spring Boot REST backend using DAO-based JSON persistence. My contributions covered product-update and registration functionality, plus navigation and UI styling with Angular Bootstrap.",
     "skills": [
       "Java",
-      "Spring",
+      "Spring Boot",
       "REST APIs",
       "Maven",
       "Angular",
       "TypeScript",
-      "HTML/CSS"
+      "Bootstrap"
     ],
     "thumb": "images/logo/fibonacci-logo.png",
     "media": [],
     "repo": "https://github.com/AparCode/fibonacci",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "This was a course prototype, not a production commerce system. Authentication and payment handling were not production-ready."
   },
   {
     "id": "areyousocialdistancing",
@@ -612,22 +645,22 @@ const PROJECTS = [
     "cats": [
       "ai"
     ],
-    "context": "MIT Beaver*Works",
-    "summary": "A face and mask recognition project. I created datasets and implemented webcam identification.",
-    "description": "At MIT BeaverWorks, we worked on face and mask recognition using CNNs. I created mask and no-mask datasets and implemented webcam-based identification using Python libraries, including OpenCV and PyTorch.",
+    "context": "MIT Beaver Works Summer Institute · Team of 6",
+    "summary": "An early team mask-classification prototype. I worked on webcam/video input, face-crop integration, and CLI controls.",
+    "description": "For MIT BWSI CogWorks in summer 2020, our six-person team combined a pretrained FaceNet face detector with a binary mask classifier using PyTorch/MyNN and OpenCV. I contributed webcam/video processing, face-crop integration experiments, and CLI input and shutdown handling. I later analyzed this same collaborative prototype in a Northeastern-mentored research report.",
     "skills": [
       "Python",
       "OpenCV",
       "NumPy",
-      "Pyaudio",
-      "PyTorch",
-      "Noggin"
+      "PyTorch / MyNN (team)",
+      "Video Processing"
     ],
     "thumb": "images/logo/areyousocialdistancing-logo.png",
     "media": [],
     "repo": "https://github.com/armaan-v924/are-you-social-distancing",
     "demo": "",
-    "metrics": []
+    "metrics": [],
+    "verificationNote": "This detected faces and classified masks, not personal identity. False positives and missed detections remained; experimental distance estimation was disabled in the final display and did not validate six-foot monitoring."
   }
 ];
 
@@ -647,46 +680,45 @@ const SKILLS = [
     "items": [
       "PyTorch",
       "scikit-learn",
-      "OpenCV",
-      "Librosa",
-      "RAG & LLM agents",
+      "Object detection",
+      "CLIP embeddings",
+      "SVM / CNN experiments",
       "Model evaluation",
-      "NumPy"
+      "Librosa / audio ML"
     ]
   },
   {
-    "group": "Web & apps",
+    "group": "Retrieval & AI interfaces",
+    "items": [
+      "BM25",
+      "Reciprocal rank fusion",
+      "Retrieval evaluation",
+      "ChromaDB / Ollama",
+      "LLM API integration",
+      "Streaming voice interfaces"
+    ]
+  },
+  {
+    "group": "Software & data",
     "items": [
       "FastAPI",
-      "React",
-      "Node.js",
-      "Spring",
+      "Flask",
       "JavaFX",
       "Streamlit",
-      "REST APIs"
-    ]
-  },
-  {
-    "group": "Data & tools",
-    "items": [
-      "PostgreSQL",
-      "MySQL",
-      "SQLite",
-      "ChromaDB / Qdrant",
-      "Docker",
-      "Linux",
-      "Slurm",
-      "Git / GitHub",
-      "Maven",
-      "CI/CD"
+      "REST APIs",
+      "PostgreSQL / MySQL",
+      "Git / Linux",
+      "TensorBoard",
+      "NumPy / Matplotlib"
     ]
   },
   {
     "group": "Graphics, audio & XR",
     "items": [
       "Three.js",
-      "WebGL",
+      "p5.js",
       "WebGPU",
+      "Pygame",
       "TouchDesigner",
       "Unreal Engine",
       "Ableton"
@@ -703,9 +735,9 @@ const EXPERIENCE = [
     "where": "Carrboro, NC",
     "logo": "images/logo/kitware-logo.png",
     "bullets": [
-      "Trained and evaluated YOLOX and RT-DETR object-detection pipelines on ~20,000 TinyBirds images to study small-object detection.",
-      "Compared the two pipelines with PyTorch, TensorBoard, Slurm and a multi-GPU setup; debugged dataset and model-configuration issues.",
-      "Checked predictions against ground-truth annotations to find detection errors on very small objects."
+      "Fine-tuned YOLOX and implemented/trained an RT-DETR pipeline to investigate object detection with PyTorch.",
+      "Debugged data, annotation, and trainer issues; used TensorBoard and GPU training workflows to inspect experiments.",
+      "Compared selected predictions with ground-truth annotations to understand detection errors and model behavior."
     ]
   },
   {
@@ -716,32 +748,33 @@ const EXPERIENCE = [
     "where": "Rome, NY",
     "logo": "images/logo/griffiss-logo.png",
     "bullets": [
-      "Designed experiments testing how CLIP vision-language models handle 20 homonym image samples (same name, different object).",
-      "Compared ResNet50 and ViT-L/14 zero-shot classifiers using cosine similarity, NumPy and confusion matrices.",
-      "Found image-to-image matching was stronger than image-to-text matching, highlighting trouble with ambiguous concepts."
+      "Designed experiments exploring how pretrained CLIP RN50 and ViT-L/14 embeddings represent visually ambiguous homonyms.",
+      "Compared image-to-image and image-to-text cosine similarities using NumPy and Matplotlib heatmaps.",
+      "Observed clearer image-to-image similarity structure and ambiguity in text prompts; documented qualitative findings without claiming classification accuracy or model equivalence."
     ]
   },
   {
     "kind": "research",
     "org": "Northeastern University",
-    "role": "Research Student Internship",
-    "when": "3-year high-school program",
-    "where": "with Dr. Sarah Ostadabbas",
+    "role": "High-school research mentorship",
+    "when": "High school",
+    "where": "Remote mentorship",
     "logo": "images/logo/northeastern-logo.png",
     "bullets": [
-      "Machine-learning research on face and mask recognition; presented at NYC-area research competitions.",
-      "Semifinalist, 2021 Junior Science and Humanities Symposium."
+      "Authored a literature review and research report analyzing the collaborative mask-classification prototype built during MIT BWSI.",
+      "Documented false detections and sensitivity to lighting, viewpoint, and video playback. This was analysis of the same project, not a second independent implementation."
     ]
   },
   {
     "kind": "research",
-    "org": "MIT Beaver*Works Summer Institute",
-    "role": "Cog*Works",
+    "org": "MIT Beaver Works Summer Institute",
+    "role": "CogWorks participant",
     "when": "Summer 2020",
     "where": "",
     "logo": "images/logo/mit-logo.png",
     "bullets": [
-      "Applied cognitive science to machine learning in team projects, including recognition tasks such as identifying songs."
+      "Participated in a six-person summer capstone exploring face detection and mask classification.",
+      "Contributed video-processing and CLI workflows to Are You Social Distancing?, listed in Projects; this was program participation, not employment or a degree."
     ]
   },
   {
@@ -836,25 +869,6 @@ const EXPERIENCE_GROUPS = [
 ];
 
 const MUSIC_TRACKS = [
-  {
-    "type": "youtube",
-    "id": "T4d-VksPOWI",
-    "title": "I Remade EXO-KASE's \"Waking Up The City\" Highlight Medley Without Hearing It",
-    "note": "I did my very first EXO-adjacent highlight medley challenge!"
-  },
-
-  {
-    "type": "youtube",
-    "id": "1Kkh-ygSKVc",
-    "title": "XLOV (Rui & Haru) - All Tied Up (Illumidove Remix)",
-    "note": "Taking influence from amazing spooky tracks like Michael Jackson's \"Thriller\", I put a funky Halloween spin on an XLOV subunit track, \"All Tied Up\""
-  },
-  {
-    "type": "youtube",
-    "id": "_ntdW1TQzgE",
-    "title": "I Remade AND2BLE's \"Sequence 02: Attraction\" Highlight Medley Without Hearing It",
-    "note": "Had a lot of fun recreating five instrumentals from AND2BLE's highlight medley, especially the lead single."
-  },
   {
     "type": "youtube",
     "id": "kmszaR_KIxs",
