@@ -18,6 +18,7 @@
   function show(index) {
     current = (index + INSTRUMENTALS.length) % INSTRUMENTALS.length;
     $('playerTitle').textContent = INSTRUMENTALS[current].title;
+    $('playerCredit').textContent = INSTRUMENTALS[current].credit;
   }
   function play() {
     if (!audio.src || audio.error) audio.src = INSTRUMENTALS[current].src;

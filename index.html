@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#a9d3f3">
 <link rel="icon" type="image/png" href="images/winter/icon-96.png">
 <link rel="preload" href="fonts/TiltNeon.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Literata-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261224b"><link rel="stylesheet" href="winter.css?v=20261224b">
-<script src="data.js?v=20261224b" defer></script><script src="videos.js?v=20261224b" defer></script><script src="collections.js?v=20261224b" defer></script><script src="instrumentals.js?v=20261224b" defer></script><script src="snow.js?v=20261224b" defer></script><script src="app.js?v=20261224b" defer></script><script src="player.js?v=20261224b" defer></script>
+<link rel="stylesheet" href="style.css?v=20261224c"><link rel="stylesheet" href="winter.css?v=20261224c">
+<script src="data.js?v=20261224c" defer></script><script src="videos.js?v=20261224c" defer></script><script src="collections.js?v=20261224c" defer></script><script src="instrumentals.js?v=20261224c" defer></script><script src="snow.js?v=20261224c" defer></script><script src="app.js?v=20261224c" defer></script><script src="player.js?v=20261224c" defer></script>
 </head>
 <body>
 <!-- One arm of images/snowflake.svg, reused for every snowflake on the page. -->
@@ -26,7 +26,7 @@
 
 <header class="site-header" id="siteHeader">
 <a class="brand" href="#about" aria-label="Aparfolio home"><img src="images/winter/brand-a.webp" width="46" height="46" alt=""><span>Aparfolio</span></a>
-<div class="player" id="player" role="group" aria-label="Instrumentals" data-for="music"><p class="player-display" role="status"><span id="playerTitle"></span> <span class="player-kind">Instrumental</span></p><button id="playerBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"/></svg></button><button id="playerToggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"/></svg></button><button id="playerSkip" type="button" aria-label="Skip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-skip"/></svg></button><button id="playerMute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sound"/></svg></button></div>
+<div class="player" id="player" role="group" aria-label="Instrumentals" data-for="music"><p class="player-display" role="status"><span id="playerTitle"></span> <span class="player-kind"><span id="playerCredit"></span> <span>Instrumental</span></span></p><button id="playerBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"/></svg></button><button id="playerToggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"/></svg></button><button id="playerSkip" type="button" aria-label="Skip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-skip"/></svg></button><button id="playerMute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sound"/></svg></button></div>
 <nav class="main-nav" aria-label="Main navigation"><a href="#featured" data-for="tech">Projects</a><a href="#experience" data-for="tech">Experience</a><a href="#skills" data-for="tech">Skills</a><a href="#mystical-ocean" data-for="music">Music</a><a href="#performance" data-for="music">Performance</a><a href="#contact">Contact</a><a href="resume-applied-ai.pdf">Resume</a></nav>
 <button class="mode-switch" id="modeSwitch" type="button" role="switch" aria-checked="false" aria-label="Music mode" aria-describedby="switchHelp"><span class="tech-label">Tech</span><span class="switch-housing" aria-hidden="true"><span class="switch-thumb"><i></i><i></i><i></i></span></span><span class="music-label">Music</span></button>
 <span id="switchHelp" class="sr-only">Switch between the Tech and Music portfolios.</span>

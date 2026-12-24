@@ -102,9 +102,9 @@ dialog::backdrop { background: #170a20b8; }
 @media (max-width: 760px) {
   .scene { height: 844px; }
   .scene > .snow-toggle { display: none; } /* It is in the menu at this size. */
-  [data-mode=music] .scene { height: 900px; }
+  [data-mode=music] .scene { height: 914px; }
   .hello { right: 20px; top: 74px; width: auto; }
-  [data-mode=music] .hello { top: 130px; }
+  [data-mode=music] .hello { top: 144px; }
   .hello h1 { font-size: 38px; }
   .lede { margin: 10px 0 14px; font-size: 17px; line-height: 1.45; }
   .actions { flex-wrap: nowrap; gap: 8px; }
