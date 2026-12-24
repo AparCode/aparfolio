@@ -46,7 +46,7 @@ dialog::backdrop { background: #170a20b8; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .pennant { padding: 13px 42px 13px 20px; background: #ffffffc4; color: var(--ink); font: 20px/1.2 var(--display); text-decoration: none; white-space: nowrap; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); }
 .pennant.primary { background: var(--ink); color: var(--paper); }
-.pennant:hover, [data-mode=music] .pennant:hover { background: var(--accent); color: var(--paper); }
+.pennant:hover, .pennant.primary:hover { background: var(--accent); color: var(--paper); }
 .pennant:focus-visible { outline-offset: -5px; }
 .pennant.primary:focus-visible { outline-color: var(--paper); }
 .glance { inset: auto var(--gutter) 18px; z-index: 4; display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -70,7 +70,7 @@ dialog::backdrop { background: #170a20b8; }
 [data-mode=music] .front .rim { fill: #96498a; }
 [data-mode=music] .portrait { box-shadow: 0 0 60px 16px #ec2fc0; }
 [data-mode=music] .echo-flower { filter: drop-shadow(0 0 22px #3fd6ff) brightness(1.15); }
-[data-mode=music] .pennant:not(.primary) { background: #1b0a2bd9; }
+[data-mode=music] .pennant:not(.primary, :hover) { background: #1b0a2bd9; }
 .windows img { box-shadow: 0 0 34px #ff9adf66; }
 .windows a:hover img { box-shadow: 0 0 44px 8px #ffb3e8b0; }
 .ocean { --ink: #eafcff; --paper: #103a4a; --soft: #bfe3ea; --accent: #9fe8f5; --focus: #9fe8f5; background: var(--paper); color: var(--ink); }
@@ -93,6 +93,7 @@ dialog::backdrop { background: #170a20b8; }
   .portrait { left: auto; right: 24px; width: 210px; }
   .echo-flower { display: none; }
   .peak { left: 48%; }
+  [data-mode=music] .hello { top: 142px; } /* Room for the instrumentals player. */
 }
 @media (max-width: 1000px) {
   .portrait { width: 220px; }
@@ -101,7 +102,9 @@ dialog::backdrop { background: #170a20b8; }
 @media (max-width: 760px) {
   .scene { height: 844px; }
   .scene > .snow-toggle { display: none; } /* It is in the menu at this size. */
+  [data-mode=music] .scene { height: 900px; }
   .hello { right: 20px; top: 74px; width: auto; }
+  [data-mode=music] .hello { top: 130px; }
   .hello h1 { font-size: 38px; }
   .lede { margin: 10px 0 14px; font-size: 17px; line-height: 1.45; }
   .actions { flex-wrap: nowrap; gap: 8px; }

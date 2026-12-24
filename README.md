@@ -13,6 +13,8 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 - `index.html`: page structure, the opening scene, and the FrequencyPrint, MAARA, and MyErgBuddy write-ups.
 - `app.js`: renderers, project dialogs, filters, menu, and the Tech/Music switch.
 - `snow.js`: the opening snowfall and its pause button.
+- `instrumentals.js`: the instrumental cuts and their order. The recordings are in `audio/` (28 seconds each, 128 kbps MP3).
+- `player.js`: the instrumentals player in the Music header (back, play, pause, skip, mute). It loads a recording only when someone presses Play, and stops when the visitor switches to Tech.
 - `videos.js`: verified YouTube titles and local thumbnail paths, keyed by video ID.
 - `style.css`: layout and type. `winter.css`: Tech and Music colors, the opening scene, and the ice layers.
 - `images/`: original branding, portrait, and project artwork. `images/winter/`: web-sized copies made from those originals. To add a project logo, put the original in `images/logo/<name>.png` and a 180px-wide copy in `images/winter/logos/<name>.webp`; without the copy, the original is used.
