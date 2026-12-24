@@ -8,28 +8,30 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 
 ## Update content
 
-- `data.js`: existing project descriptions, links, skills, experience, and music tracks.
-- `app.js`: shared renderers, project dialogs, video previews, mode introductions, and music skill groups.
+- `data.js`: project descriptions, links, skills, experience, and music tracks. Each track has a `published` date (YouTube upload date, Pacific time).
+- `collections.js`: project categories, the featured order, the lead music track, the four most viewed tracks, and the archive. View counts were checked on December 24, 2026 and need a manual refresh.
+- `index.html`: page structure, the opening scene, and the FrequencyPrint, MAARA, and MyErgBuddy write-ups.
+- `app.js`: renderers, project dialogs, filters, menu, and the Tech/Music switch.
+- `snow.js`: the opening snowfall and its pause button.
 - `videos.js`: verified YouTube titles and local thumbnail paths, keyed by video ID.
-- `style.css`: centralized color tokens, responsive layout, and reduced-motion rules.
-- `images/`: supplied branding, optimized portrait, and project artwork.
-- `resume-applied-ai.pdf`: the resume linked from the site (`PROFILE.resume` in `data.js`). Replace this file to update it.
+- `style.css`: layout and type. `winter.css`: Tech and Music colors, the opening scene, and the ice layers.
+- `images/`: original branding, portrait, and project artwork. `images/winter/`: web-sized copies made from those originals. To add a project logo, put the original in `images/logo/<name>.png` and a 180px-wide copy in `images/winter/logos/<name>.webp`; without the copy, the original is used.
+- `fonts/`: Tilt Neon and Literata, subset to Latin, with their Open Font License files.
+- `resume-applied-ai.pdf`: the resume linked from the site (`PROFILE.resume` in `data.js`, plus the links in `index.html`). Replace this file to update it.
 
-Tech is the default on every page load. The navigation switch changes all five sections, supports native button keyboard/touch behavior, and reports its state to assistive technology. No audio or video loads automatically. Music links open YouTube.
+After changing a CSS or JavaScript file, change the `?v=` date in `index.html` so browsers fetch the new copy.
 
-## Design and sources
+Tech is the default on every page load. The switch reports its state to assistive technology. No audio or video loads automatically; music links open YouTube.
 
-The two supplied Figma PDF exports guide the divided navigation, Tilt Neon display typography, left introduction, rounded right portrait, and blue/plum themes. Tilt Neon matches the font specified by the creator for the Figma mockups, using its regular weight for branding, navigation, and display headings. The existing purple A icon is retained.
+## Winter Edition (December 24, 2026)
 
-Reviewed all three supplied archives: the legacy HTML site, the basic HTML/CSS/JS site, and the launchpad prototype. The current workspace is an expanded basic implementation, so its centralized content remains intact. Source descriptions and dates are retained without adding achievements. References and a pre-edit backup are in `reference/redesign/` (ignored by Git).
+The page starts in a snowy scene built from the winter A logo and settles into a notebook-style page. Tech is daytime; Music is the same mountain after dark, flying the Illumidove flag. Projects sit in layers of ice by completion year, newest at the surface. Each section marker is the site's snowflake with one more arm drawn in.
 
-The PDFs contain homepage designs only. Below-the-fold sections and mobile adaptation extend that design. No music CV or separate music portrait was supplied; the same portrait is used and resume access belongs to Tech mode. External destinations are retained from the supplied content; their live availability is not guaranteed.
+The spectrogram is computed from ten seconds of the VisualDove demo audio with FrequencyPrint's settings. It is an illustration, not a model result.
 
-This is a local review version; it has not been deployed. Upload the root HTML/CSS/JS, images directory, and resume-applied-ai.pdf to any static host. Do not deploy the reference directory.
+## Earlier update notes
 
-## Validation
-JavaScript syntax checks passed. Browser review covered desktop (1440px) and mobile (390px), keyboard mode switching, fresh-load Tech default, project expansion, image loading, section targets, and console errors. No external link availability audit was performed.
-
+The notes below describe previous versions and are kept as history.
 
 Music catalog refreshed from the public Illumidove Videos page on October 22, 2026: 16 uploads, newest first. This is a curated static list; new YouTube uploads must be added to MUSIC_TRACKS in data.js.
 
@@ -69,7 +71,7 @@ No new December YouTube URLs were supplied. The 16-track music catalog remains t
 
 Changed: `data.js`, `app.js`, `style.css`, `index.html`, and this `README.md`. Added: `videos.js`, `images/videos/` (21 thumbnails), and `images/logo/gravity-playbook-logo.png`. The refreshed `Aparfolio-Website.zip` contains the full static site, assets, resume, README, and license. Local reference material is excluded.
 
-No changes have been pushed or deployed. Open `index.html` directly after extracting the ZIP, or use the local server command above.
+At the time of that update, nothing had been pushed or deployed. Open `index.html` directly after extracting the ZIP, or use the local server command above.
 
 ### December validation
 
@@ -95,6 +97,6 @@ Targeted corrections against the December 11 v19 evidence audit and the publishe
 
 `resume-applied-ai.pdf` now holds the corrected Applied AI master resume (December 12, one page), replacing the December 2 draft at the same path so existing links keep working. The unlinked September `resume.pdf` was removed.
 
-### Validation (local, not deployed)
+### Validation (local, before deployment)
 
-`node --check` passed for all scripts and `media-manifest.json` parses. Headless Chrome at 1440px, 820px and 390px in both modes: no console errors or failed requests, no horizontal overflow, no broken images or missing anchors, filter counts 20/9/8/6/7, all 20 project dialogs open with Enter and close with Escape with focus returned, and axe-core (WCAG 2.1 A/AA plus best practices) reported no violations. This version has not been deployed, so nothing here is live-validated.
+`node --check` passed for all scripts and `media-manifest.json` parses. Headless Chrome at 1440px, 820px and 390px in both modes: no console errors or failed requests, no horizontal overflow, no broken images or missing anchors, filter counts 20/9/8/6/7, all 20 project dialogs open with Enter and close with Escape with focus returned, and axe-core (WCAG 2.1 A/AA plus best practices) reported no violations.

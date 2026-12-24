@@ -1,182 +1,206 @@
-/* Content is kept in data.js; these renderers are shared by both modes. */
+/* Content lives in data.js, videos.js and collections.js. The featured write-ups are in index.html.
+   Both modes are rendered once; CSS shows the active one through [data-mode] and [data-for]. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
   function h(tag, attrs = {}, ...children) {
     const node = document.createElement(tag);
     Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
-    children.flat().forEach(child => { if (child != null) node.append(child); });
+    children.flat(Infinity).forEach(child => { if (child != null && child !== false) node.append(child); });
     return node;
   }
-  const link = (label, href, className = '') => h('a', {href, class: className}, label);
-  const external = (label, href) => h('a', {href, target: '_blank', rel: 'noopener noreferrer'}, label);
-  let activeCategory = 'all';
-  const categoryLabel = id => id === 'gfx' ? 'Graphics' : id === 'music' ? 'Music Tech' : id === 'apps' ? 'Apps & Data' : CATEGORIES.find(c => c.id === id)?.label || id;
+  // `context` keeps repeated link text ("Source") distinct for screen readers.
+  const external = (label, href, context = '') => h('a', {href, target:'_blank', rel:'noopener noreferrer'}, label,
+    h('span', {class:'sr-only'}, ` (${context ? context + ', ' : ''}opens in a new tab)`));
+  const youtube = id => 'https://www.youtube.com/watch?v=' + id;
+  const mediaUrl = m => m.type === 'youtube' ? youtube(m.id) : m.type === 'vimeo' ? 'https://vimeo.com/' + m.id : m.src;
+  const projectById = id => PROJECTS.find(p => p.id === id);
+  const trackById = id => MUSIC_TRACKS.find(t => t.id === id);
+  const categoryLabel = id => ({all:'All', gfx:'Graphics'})[id] || CATEGORIES.find(c => c.id === id)?.label || id;
+
+  /* Snowflakes: index.html holds the artwork as <symbol>s. */
+  function svg(tag, attrs) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    return node;
+  }
+  function flake(className) {
+    const node = svg('svg', {class:className, 'aria-hidden':'true'});
+    node.append(svg('use', {href:'#flake'}));
+    return node;
+  }
+  // The section marker gains one arm per section.
+  all('.marker').forEach(marker => {
+    marker.setAttribute('viewBox', '-200 -200 400 400');
+    for (let i = 0; i < 6; i++) marker.append(svg('use', {href:'#arm', x:-200, y:-200, width:400, height:400, transform:`rotate(${i * 60})`, class:i < Number(marker.dataset.arms) ? '' : 'faint'}));
+  });
+  all('.tally [data-hits]').forEach(row => {
+    const hits = Number(row.dataset.hits);
+    row.append(h('span', {class:'tally-flakes'}, Array.from({length:20}, (_, i) => flake(i < hits ? 'hit' : 'miss'))), h('span', {}, `${hits} of 20`));
+  });
+
+  /* Dates */
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const monthPattern = months.join('|');
+  const dated = p => p.date || p.context;
+  // Sort by the last year and month in the supplied range: the completion date.
+  const projectYear = p => Number(dated(p).match(/20\d{2}/g)?.at(-1) || 0);
+  const projectMonth = p => months.indexOf(dated(p).match(new RegExp(monthPattern, 'g'))?.at(-1)) + 1;
+  const orderedProjects = [...PROJECTS].sort((a, b) => projectYear(b) - projectYear(a) || projectMonth(b) - projectMonth(a));
+  function projectDate(p) {
+    const m = dated(p).match(new RegExp(`(?:(${monthPattern})(?: (20\\d{2}))?\\s?–\\s?)?(${monthPattern}) (20\\d{2})`));
+    if (!m) return '';
+    const [, from, fromYear, to, toYear] = m;
+    return `${from ? from + (fromYear && fromYear !== toYear ? ` ${fromYear} – ` : '–') : ''}${to} ${toYear}`;
+  }
+  const projectContext = p => p.date && !p.context.includes(p.date) ? `${p.context} · ${p.date}` : p.context;
+  const trackDate = track => { const [year, month] = track.published.split('-'); return `${months[month - 1]} ${year}`; };
+  all('[data-project-date]').forEach(node => { node.textContent = projectDate(projectById(node.dataset.projectDate)); });
+
+  /* Project cards. Each has a small copy of its logo in images/winter/logos; the original is the fallback. */
+  function logo(p, className = '') {
+    const image = h('img', {src:p.thumb.replace('images/logo/', 'images/winter/logos/').replace(/\.png$/, '.webp'), alt:'', width:76, height:82, loading:'lazy', decoding:'async', class:className});
+    image.addEventListener('error', () => { image.src = p.thumb; }, {once:true});
+    return image;
+  }
+  const projectButton = (p, withSummary) => h('button', {type:'button', class:'project', 'data-project':p.id, 'aria-haspopup':'dialog'},
+    logo(p), h('span', {class:'project-name'}, p.title), h('span', {class:'date'}, projectDate(p)), withSummary && h('span', {class:'project-summary'}, p.summary));
+
+  $('alsoFeatured').append(...FEATURED_IDS.slice(3).map(id => h('li', {}, projectButton(projectById(id), false))));
+
+  // One layer per year; the oldest years share the deepest one.
+  const oldYears = [...new Set(orderedProjects.map(projectYear))].slice(3);
+  const layers = new Map();
+  orderedProjects.forEach(p => {
+    const year = projectYear(p), key = oldYears.includes(year) ? `${oldYears.at(-1)} to ${oldYears[0]}` : String(year);
+    layers.set(key, [...(layers.get(key) || []), p]);
+  });
+  $('projectLayers').append(...[...layers].map(([label, projects]) => h('div', {class:'wrap layer'}, h('h3', {class:'layer-year'}, label),
+    h('ul', {}, projects.map(p => h('li', {'data-categories':p.cats.join(' ')}, projectButton(p, true)))))));
+  function filterProjects(category) {
+    let shown = 0;
+    all('.layer').forEach(layer => {
+      const items = [...layer.querySelectorAll('li')];
+      items.forEach(item => { item.hidden = category !== 'all' && !item.dataset.categories.split(' ').includes(category); });
+      const visible = items.filter(item => !item.hidden).length;
+      layer.hidden = !visible;
+      shown += visible;
+    });
+    all('#projectFilters button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
+    $('projectCount').textContent = `${shown} projects shown`;
+  }
+  $('projectFilters').append(...CATEGORIES.map(({id}) => {
+    const count = PROJECTS.filter(p => id === 'all' || p.cats.includes(id)).length;
+    const button = h('button', {type:'button', 'data-category':id, 'aria-pressed':String(id === 'all'), 'aria-controls':'projectLayers'}, categoryLabel(id) + ' ', h('span', {}, String(count)));
+    button.addEventListener('click', () => filterProjects(id));
+    return button;
+  }));
+
+  /* Project details */
   function videoPreview(id, fallbackTitle) {
     const video = VIDEOS[id];
     if (!video) return null;
-    const preview = external('', 'https://www.youtube.com/watch?v=' + id);
-    preview.className = 'video-preview';
-    preview.setAttribute('aria-label', `Watch ${video.title || fallbackTitle} on YouTube (opens in a new tab)`);
-    preview.append(h('img', {src:video.thumbnail, alt:`Video thumbnail: ${video.title || fallbackTitle}`, width:480, height:360, loading:'lazy', decoding:'async'}),
-      h('span', {class:'video-play','aria-hidden':'true'}, '▶'));
-    return preview;
+    return h('a', {class:'video', href:youtube(id), target:'_blank', rel:'noopener noreferrer'},
+      h('img', {src:video.thumbnail, alt:'', width:480, height:360, loading:'lazy', decoding:'async'}),
+      h('span', {}, `Watch ${video.title || fallbackTitle} ↗`, h('span', {class:'sr-only'}, ' (YouTube, opens in a new tab)')));
   }
-  function videoCard(p, video) {
-    return h('article', {class:'video-card'}, videoPreview(video.id, video.label),
-      h('h4', {}, external(VIDEOS[video.id]?.title || video.label, 'https://www.youtube.com/watch?v=' + video.id)),
-      h('p', {}, p.summary));
-  }
+  const figure = media => /\.gif$/i.test(media.src) ? null : h('figure', {}, h('img', {src:media.src, alt:media.alt || '', loading:'lazy'}), media.alt && h('figcaption', {'aria-hidden':'true'}, media.alt));
+  const detailList = (title, items) => items?.length ? h('section', {}, h('h3', {}, title), h('ul', {}, items.map(text => h('li', {}, text)))) : null;
   function openProject(p) {
-    $('projectDetailTitle').textContent = p.title;
-    const videos = (p.media || []).filter(media => media.type === 'youtube');
-    $('projectDetailBody').replaceChildren(
-      h('div', {class:'detail-identity'},
-        p.thumb ? h('img', {src:p.thumb, alt:p.thumbAlt || `${p.title} project logo`, class:'detail-logo', width:96, height:96}) : null,
-        h('p', {class:'context'}, projectContext(p))),
-      h('p', {}, p.description),
-      ...(p.contributions?.length ? [h('h3', {}, 'My contribution'), h('ul', {}, p.contributions.map(text => h('li', {}, text)))] : []),
-      h('h3', {}, p.skillsLabel || 'Tools'), h('p', {}, p.skills.join(' · ')),
-      ...(p.outcomes?.length ? [h('h3', {}, 'Outcome'), h('ul', {}, p.outcomes.map(text => h('li', {}, text)))] : []),
-      ...(p.metrics?.length ? [h('h3', {}, 'Evaluation'), h('ul', {}, p.metrics.map(metric => h('li', {}, metric)))] : []),
-      ...(p.verificationNote ? [h('p', {class:'verification-note'}, p.verificationNote)] : []),
-      gallery(p),
-      ...(videos.length ? [h('h3', {class:'detail-video-heading'}, 'Watch the project'), ...videos.map(video => videoCard(p, video))] : []),
-      h('div', {class:'project-links'}, p.repo ? external('GitHub ↗', p.repo) : null, p.demo ? external('Project Website ↗', p.demo) : null,
-        ...p.media.filter(m=>m.type!=='image').map(m=>external(m.label || 'Watch Demo ↗', mediaUrl(m)))));
+    const media = p.media || [], videos = media.filter(m => m.type === 'youtube');
+    const links = [p.repo && external('Source ↗', p.repo, p.title), p.demo && external('Project website ↗', p.demo, p.title),
+      ...media.filter(m => m.type !== 'youtube' && m.type !== 'image').map(m => external((m.label || 'Watch the demo') + ' ↗', mediaUrl(m))),
+      ...media.filter(m => m.type === 'image' && /\.gif$/i.test(m.src)).map(m => external('Open the animated demo ↗', m.src))].filter(Boolean);
+    $('projectDetailBody').replaceChildren(...[
+      h('div', {class:'detail-bar'}, h('p', {}, projectContext(p)), h('button', {class:'close', type:'button', 'data-close':''}, 'Close')),
+      h('div', {class:'detail-intro'}, h('img', {src:p.thumb, alt:p.thumbAlt || `${p.title} project logo`, width:200, height:217}),
+        h('div', {}, h('h2', {id:'projectDetailTitle'}, p.title), h('p', {}, p.description), links.length ? h('p', {class:'links'}, links) : null)),
+      h('div', {class:'detail-columns'}, detailList('My contribution', p.contributions), detailList('Outcome', p.outcomes), detailList('Evaluation', p.metrics),
+        p.verificationNote && h('section', {}, h('h3', {}, 'What it doesn’t show'), h('p', {}, p.verificationNote)),
+        h('section', {}, h('h3', {}, p.skillsLabel || 'Tools'), h('p', {}, p.skills.join(', ')))),
+      ...media.filter(m => m.type === 'image').map(figure),
+      videos.length ? h('section', {class:'detail-videos'}, h('h3', {}, 'Watch the project'), videos.map(v => videoPreview(v.id, v.label))) : null].filter(Boolean));
     $('projectDetail').showModal();
     $('projectDetail').scrollTop = 0;
   }
-  // No aria-label: the card's visible text is its accessible name, so speech-input users
-  // can say what they see and screen readers hear the same summary.
-  function project(p) {
-    const card = h('button', {class:'project-card', type:'button', 'aria-haspopup':'dialog'},
-      h('img', {src:p.thumb, alt:p.thumbAlt || `${p.title} project logo`, class:p.preserveThumb ? 'preserve-artwork' : '', width:60, height:60, loading:'lazy'}),
-      h('span', {class:'project-card-copy'},
-        h('span', {class:'project-type'}, projectContext(p) + (projectYear(p) ? '' : ' · Date not supplied')),
-        h('span', {class:'project-name'}, p.title),
-        h('span', {class:'project-summary'}, p.summary)),
-      h('span', {class:'project-tags'}, p.cats.map(c => h('span', {class:'project-tag'}, categoryLabel(c)))));
-    card.addEventListener('click', () => openProject(p));
-    return card;
-  }
-  function renderProjectGrid() {
-    const visible = orderedProjects.filter(p => activeCategory === 'all' || p.cats.includes(activeCategory));
-    $('techProjectGrid').replaceChildren(...visible.map(project));
-    document.querySelectorAll('.project-filter').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === activeCategory)));
-    $('projectCount').textContent = `${visible.length} projects shown`;
-  }
-  function renderTechProjects() {
-    const filters = h('div', {class:'project-filters', role:'group', 'aria-label':'Filter projects'});
-    CATEGORIES.forEach(category => {
-      const count = PROJECTS.filter(p => category.id === 'all' || p.cats.includes(category.id)).length;
-      const button = h('button', {class:'project-filter', type:'button', 'data-category':category.id, 'aria-pressed':String(category.id === activeCategory), 'aria-controls':'techProjectGrid'},
-        category.id === 'all' ? 'All Projects' : categoryLabel(category.id), h('span', {class:'category-count'}, String(count)));
-      button.addEventListener('click', () => {activeCategory = category.id; renderProjectGrid();});
-      filters.append(button);
-    });
-    $('projectContent').replaceChildren(filters, h('p', {id:'projectCount',class:'sr-only',role:'status'}), h('div', {id:'techProjectGrid',class:'tech-project-grid'}));
-    renderProjectGrid();
-  }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-project]');
+    if (button) openProject(projectById(button.dataset.project));
+  });
 
-  function experience(entry, level = 'h3') {
-    return h('article', {class:'experience'}, h('div', {}, h(level, {class:'experience-org'}, entry.org), h('p', {class:'when'}, entry.when)),
-      h('div', {}, h('p', {class:'experience-role'}, entry.role), h('ul', {}, entry.bullets.map(text => h('li', {}, text)))));
-  }
-  // Tech mode groups entries under EXPERIENCE_GROUPS headings; music entries stay in Music mode,
-  // so the mixed group is titled by what is actually shown.
-  function experienceGroups(entries) {
-    return EXPERIENCE_GROUPS.map(group => {
-      const items = entries.filter(e => group.kinds.includes(e.kind));
-      if (!items.length) return null;
-      const title = items.every(e => e.kind === 'lead') ? 'Leadership' : group.title;
-      return h('div', {class:'experience-group'}, h('h3', {class:'experience-group-title'}, title), ...items.map(e => experience(e, 'h4')));
-    }).filter(Boolean);
-  }
+  /* Experience. Music entries stay in Music mode, so that group is titled by what is actually shown. */
+  const experience = (entry, level) => h('article', {class:'job'}, h('div', {}, h(level, {}, entry.org), h('p', {}, entry.role), h('p', {class:'date'}, entry.when)),
+    h('ul', {}, entry.bullets.map(text => h('li', {}, text))));
+  const techEntries = EXPERIENCE.filter(e => e.kind !== 'music');
+  const work = techEntries.filter(e => e.kind === 'work'), other = techEntries.filter(e => e.kind !== 'work');
+  $('experienceContent').append(h('p', {class:'education'}, 'Rochester Institute of Technology, B.S. and M.S. in Computer Science, graduated May 2026'), ...work.map(e => experience(e, 'h3')), h('h3', {class:'group-title'}, 'Research and leadership'), h('div', {class:'job-grid'}, other.map(e => experience(e, 'h4'))));
+  $('performanceContent').append(...[...EXPERIENCE.filter(e => e.kind === 'music'), {org:'XRLive: Under the Sea', when:'RIT, Frameless Symposium', role:'Composition and interactive visuals (team project)',
+    bullets:['Composed the music and six categories of sound effects in Ableton for our underwater-themed interactive projection.', 'Created TouchDesigner fabric and brush simulations; the wider projection, shadow, and ripple systems were team work.']}].map(e => experience(e, 'h3')));
+
+  /* Skills */
   const musicSkills = [
-    {group:'Production',items:['Ableton','Remixing','Mashups']},
-    {group:'Composition',items:['Original music','Sound effects','Music for XR experiences']},
-    {group:'Performance',items:['Piano','Orchestral ensemble','Video-game music']}
+    {group:'Production', items:['Ableton','Remixing','Mashups']},
+    {group:'Composition', items:['Original music','Sound effects','Music for XR experiences']},
+    {group:'Performance', items:['Piano','Orchestral ensemble','Video-game music']}
   ];
-  function render(mode, announce = false) {
-    const music = mode === 'music';
-    document.documentElement.dataset.mode = mode;
-    $('modeSwitch').setAttribute('aria-checked', String(music));
-    document.querySelector('meta[name=theme-color]').content = music ? '#f8c4d8' : '#a9d4f5';
-    $('heroRole').textContent = music ? 'I’m a music producer aka Illumidove.' : 'I’m a software engineer and an AI generalist.';
-    $('heroIntro').textContent = music
-      ? 'I make music as Illumidove — original pieces, remixes, and mashups. I also play piano, and I enjoy bringing sound and interactive visuals together.'
-      : 'I graduated from RIT in May 2026 with a B.S. and M.S. in Computer Science. I build software and explore applied AI—from LLMs, agents, and retrieval to computer vision, recommendation systems, and multimodal AI. Audio and music are a particular interest of mine.';
-    $('heroActions').replaceChildren(music ? link('Listen on YouTube ↗', PROFILE.youtube, 'button primary') : link('View resume ↗', PROFILE.resume, 'button primary'),link(music ? 'View Music ↓' : 'View Projects ↓', music ? '#projects' : '#featured', 'text-link'), ...(music ? [link('Resume ↗', PROFILE.resume, 'text-link')] : []));
-    $('featured').hidden = music;
-    $('heroNote').textContent = music ? 'My engineering work is one switch away.' : 'Curious about my creative side? Try the Music switch.';
-    $('projectsEyebrow').textContent = music ? 'Music / Projects' : 'Tech / Projects';
-    $('projectsTitle').textContent = music ? 'Compositions, remixes & experiments' : 'All Projects';
-    $('projectsIntro').textContent = music ? 'From my Illumidove channel. Choose a track to listen on YouTube.' : 'My full collection, newest dated work first. Projects without supplied dates follow.';
-    if (music) {
-      $('projectContent').replaceChildren(...MUSIC_TRACKS.map((track, i) => h('article', {class:'track'},
-        h('span', {class:'track-number','aria-hidden':'true'},String(i+1).padStart(2,'0')),
-        videoPreview(track.id, track.title),
-        h('div', {class:'track-copy'}, h('h3', {}, track.title), h('p', {}, track.note)),
-        h('a', {class:'track-listen', href:'https://www.youtube.com/watch?v='+track.id, target:'_blank', rel:'noopener noreferrer', 'aria-label':`Listen to ${track.title} on YouTube (opens in a new tab)`}, 'Listen ↗'))));
-    } else {
-      renderTechProjects();
-    }
-    $('skillsTitle').textContent = music ? 'How I make music' : 'What I work with';
-    $('skillsContent').replaceChildren(...(music ? musicSkills : SKILLS).map(s => h('div', {class:'skill-group'},h('h3', {}, s.group),h('p', {}, s.items.join(' · ')))));
-    $('experienceTitle').textContent = music ? 'Performance & creative work' : 'Where I’ve contributed';
-    const entries = EXPERIENCE.filter(e => music ? e.kind === 'music' : e.kind !== 'music');
-    $('experienceContent').replaceChildren(...(music ? entries.map(e => experience(e)) : [h('p', {class:'education'},'Rochester Institute of Technology · B.S. & M.S. in Computer Science · Graduated May 2026'), ...experienceGroups(entries)]));
-    if (music) $('experienceContent').append(experience({org:'XRLive: Under the Sea',when:'RIT · Frameless Symposium',role:'Composition & interactive visuals (team project)',bullets:['Composed the music and six categories of sound effects in Ableton for our underwater-themed interactive projection.','Created TouchDesigner fabric and brush simulations; the wider projection, shadow, and ripple systems were team work.']}));
-    $('contactIntro').textContent = music ? 'Want to talk about music or creative projects? I’d love to hear from you.' : 'I’m interested in early-career opportunities in AI and software engineering.';
-    $('contactLinks').replaceChildren(...(music ? [external('Illumidove on YouTube ↗', PROFILE.youtube)] : [external('GitHub ↗', PROFILE.github),external('LinkedIn ↗', PROFILE.linkedin),link('Resume (PDF) ↗', PROFILE.resume)]));
-    if (announce) $('modeStatus').textContent = `${music ? 'Music' : 'Tech'} mode selected. Portfolio content updated.`;
-  }
+  const skillList = groups => groups.map(s => h('div', {}, h('dt', {}, s.group), h('dd', {}, s.items.join(', '))));
+  $('skillsContent').append(...skillList(SKILLS));
+  $('musicSkills').append(...skillList(musicSkills));
 
-  const mediaUrl = m => m.type === 'youtube' ? 'https://www.youtube.com/watch?v='+m.id : m.type === 'vimeo' ? 'https://vimeo.com/'+m.id : m.src;
-  // Display confirmed dates without duplicating dates already present in context.
-  function projectContext(p) { return p.date && !p.context.includes(p.date) ? `${p.context} · ${p.date}` : p.context; }
-  // Use the last year/month in the supplied range: its completion date.
-  // Unknown dates map to zero; stable sort keeps their original relative order.
-  function projectYear(p) { return Number((p.date || p.context).match(/20\d{2}/g)?.at(-1) || (p.context.match(/[’'](\d{2})/) ? '20'+p.context.match(/[’'](\d{2})/)[1] : 0)); }
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const projectMonth = p => {
-    const namedMonths = (p.date || p.context).match(new RegExp(months.join('|'),'g'));
-    return namedMonths ? months.indexOf(namedMonths.at(-1))+1 : 0;
-  };
-  const orderedProjects = [...PROJECTS].sort((a,b)=>projectYear(b)-projectYear(a)||projectMonth(b)-projectMonth(a));
-  function gallery(p) {
-    const media = p.media.filter(m=>m.type==='image');
-    if (!media.length) return h('p',{class:'media-empty'},p.media.length ? 'Video demonstrations are linked below.' : 'No screenshots or demonstrations shared yet.');
-    let current=0;
-    const frame=h('figure',{}), status=h('p',{'aria-live':'polite',class:'gallery-status'});
-    const previous=h('button',{type:'button','aria-label':'Previous screenshot'},'← Previous');
-    const next=h('button',{type:'button','aria-label':'Next screenshot'},'Next →');
-    const box=h('section',{class:'media-gallery','aria-label':p.title+' screenshots',tabindex:'0'},frame,h('div',{class:'gallery-controls'},previous,status,next));
-    function show(){const m=media[current]; const animated=/\.gif$/i.test(m.src);frame.replaceChildren(animated ? external('Open animated demonstration ↗',m.src) : h('img',{src:m.src,alt:m.alt || p.title+' screenshot',loading:'lazy'}),h('figcaption',{},m.alt || p.title));status.textContent=`${current+1} / ${media.length}`;previous.disabled=next.disabled=media.length<2;}
-    function move(delta){current=(current+delta+media.length)%media.length;show();}
-    previous.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
-    box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}});show();return box;
-  }
-  $('featuredGrid').replaceChildren(...FEATURED_IDS.map(id=>{const p=PROJECTS.find(p=>p.id===id);const card=project(p);card.append(h('span',{class:'featured-tools'},p.skills.slice(0,4).join(' · ')));return card;}));
-  $('profileLinks').replaceChildren(external('LinkedIn ↗',PROFILE.linkedin),external('Linktree ↗',PROFILE.linktree),external('YouTube ↗',PROFILE.youtube),external('GitHub ↗',PROFILE.github),link('Resume ↗',PROFILE.resume));
-  $('archiveGrid').replaceChildren(...PORTFOLIO_ARCHIVE.map((entry,i)=>{
-    const preview=h('img',{src:entry.image,alt:entry.name+' portfolio screenshot',loading:'lazy',width:1440,height:1000});
-    preview.addEventListener('error',()=>preview.replaceWith(h('p',{class:'archive-placeholder'},'Screenshot unavailable')),{once:true});
-    // Visible text starts the accessible name; the version and new-tab note follow for screen readers.
-    const visit=external('Visit Portfolio ↗',entry.url);visit.className='button';visit.append(h('span',{class:'sr-only'},`: ${entry.name} version (opens in a new tab)`));
-    return h('article',{class:'archive-card'},preview,h('p',{class:'eyebrow'},String(i+1).padStart(2,'0')),h('h3',{},'Aparfolio: '+entry.name),visit);
+  /* Music */
+  const featured = trackById(FEATURED_TRACK_ID);
+  $('oceanStory').textContent = featured.note;
+  $('oceanDate').textContent = trackDate(featured);
+  all('[data-track-count]').forEach(node => { node.textContent = MUSIC_TRACKS.length; });
+  const topTracks = TOP_TRACK_IDS.map(trackById);
+  $('topTracks').append(...topTracks.map(track => {
+    const link = external(h('span', {class:'window-title'}, track.title), youtube(track.id));
+    link.prepend(h('img', {src:VIDEOS[track.id].thumbnail, alt:'', width:480, height:270, loading:'lazy', decoding:'async'}));
+    return h('li', {}, link, h('p', {class:'date'}, trackDate(track)));
+  }));
+  $('trackList').append(...MUSIC_TRACKS.map(track => h('li', {}, h('h3', {}, external(track.title, youtube(track.id))), h('p', {class:'date'}, trackDate(track)), h('p', {}, track.note))));
+
+  /* Links and archive */
+  const profileLinks = () => [external('GitHub ↗', PROFILE.github), external('LinkedIn ↗', PROFILE.linkedin), external('YouTube ↗', PROFILE.youtube), external('Linktree ↗', PROFILE.linktree), h('a', {href:PROFILE.resume}, 'Resume ↗')];
+  $('contactLinks').append(...profileLinks());
+  $('menuLinks').append(...profileLinks());
+  $('archiveGrid').append(...PORTFOLIO_ARCHIVE.map(entry => {
+    const preview = h('img', {src:entry.image, alt:`${entry.name} portfolio screenshot`, loading:'lazy', decoding:'async', width:1265, height:712});
+    preview.addEventListener('error', () => preview.replaceWith(h('p', {}, 'Screenshot unavailable')), {once:true});
+    return h('li', {}, preview, external(`${entry.name} ↗`, entry.url, 'earlier Aparfolio'));
   }));
 
-  // Every fresh visit starts in Tech. Do not persist the selected mode.
-  $('projectDetailClose').addEventListener('click', () => $('projectDetail').close());
-  render('tech');
-  $('modeSwitch').addEventListener('click', () => render(document.documentElement.dataset.mode === 'tech' ? 'music' : 'tech', true));
-  const navLinks = [...document.querySelectorAll('nav a')];
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(e => e.isIntersecting).sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top)[0];
-    if (!visible) return;
-    navLinks.forEach(a => { if (a.hash === '#' + visible.target.id) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); });
-  }, {rootMargin:'-150px 0px -45% 0px'});
-  document.querySelectorAll('main>section').forEach(section => observer.observe(section));
+  /* Dialogs: native <dialog> supplies Escape, focus containment and focus return. */
+  $('menuButton').addEventListener('click', () => $('menu').showModal());
+  [$('menu'), $('projectDetail')].forEach(dialog => dialog.addEventListener('click', event => {
+    if (event.target === dialog || event.target.closest('[data-close], nav a')) dialog.close();
+  }));
+
+  /* Mode. Every fresh visit starts in Tech; the choice is not stored. */
+  const switcher = $('modeSwitch');
+  switcher.addEventListener('click', () => {
+    const music = document.documentElement.dataset.mode !== 'music';
+    document.documentElement.dataset.mode = music ? 'music' : 'tech';
+    switcher.setAttribute('aria-checked', String(music));
+    document.querySelector('meta[name=theme-color]').content = music ? '#1b0a2b' : '#a9d3f3';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo({top:0, behavior:'instant'});
+    $('modeStatus').textContent = `${music ? 'Music' : 'Tech'} mode selected. Portfolio content updated.`;
+    document.dispatchEvent(new Event('modechange'));
+  });
+
+  /* Header: transparent over the scene, solid once the page scrolls. The nav marks the section in view. */
+  const navLinks = all('.main-nav a[href^="#"]'), sections = all('main section[id]');
+  const navTarget = {projects:'featured', archive:'skills', tracks:'mystical-ocean'};
+  function onScroll() {
+    $('siteHeader').classList.toggle('solid', scrollY > 24);
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const current = sections.filter(s => s.offsetParent && (atEnd || s.getBoundingClientRect().top < innerHeight * .35)).at(-1)?.id;
+    navLinks.forEach(a => a.hash === '#' + (navTarget[current] || current) ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll);
+  document.addEventListener('modechange', onScroll);
+  onScroll();
 })();

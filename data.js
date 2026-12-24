@@ -576,7 +576,7 @@ const PROJECTS = [
       "WebGPU",
       "HTML"
     ],
-    "thumb": "images/logo/portfolio-winter-logo.png",
+    "thumb": "images/logo/echoflower-logo.png",
     "media": [],
     "repo": "https://github.com/jltlm/echo-flower-scene",
     "demo": "",
@@ -869,7 +869,8 @@ const MUSIC_TRACKS = [
     "type": "youtube",
     "id": "T4d-VksPOWI",
     "title": "I Remade EXO-KASE's \"Waking Up The City\" Highlight Medley Without Hearing It",
-    "note": "I did my very first EXO-adjacent highlight medley challenge!"
+    "note": "I did my very first EXO-adjacent highlight medley challenge!",
+    "published": "2026-11-25"
   },
   {
     "type": "youtube",
@@ -882,102 +883,119 @@ const MUSIC_TRACKS = [
     "type": "youtube",
     "id": "_ntdW1TQzgE",
     "title": "I Remade AND2BLE's \"Sequence 02: Attraction\" Highlight Medley Without Hearing It",
-    "note": "Had a lot of fun recreating five instrumentals from AND2BLE's highlight medley, especially the lead single."
+    "note": "Had a lot of fun recreating five instrumentals from AND2BLE's highlight medley, especially the lead single.",
+    "published": "2026-10-24"
   },
   {
     "type": "youtube",
     "id": "kmszaR_KIxs",
     "title": "I Remade NMIXX's \"Strange Muse\" Highlight Medley Without Hearing It",
-    "note": "Another highlight medley challenge, this time with one of my favorite K-pop groups, NMIXX! I focused on making the instrumentals sound fuller and used their acapella medley to figure out the chords. These took forever, but I finished just in time for the album release!"
+    "note": "Another highlight medley challenge, this time with one of my favorite K-pop groups, NMIXX! I focused on making the instrumentals sound fuller and used their acapella medley to figure out the chords. These took forever, but I finished just in time for the album release!",
+    "published": "2026-10-18"
   },
   {
     "type": "youtube",
     "id": "PUztTsoHwys",
     "title": "I Remade XLOV's [i=!] Highlight Medley Without Hearing It",
-    "note": "Spent an entire weekend making instrumentals for five XLOV track snippets without hearing the originals! Since the album was coming out around Halloween, I gave most of them a spooky twist. Overall, I’m proud of how they turned out."
+    "note": "Spent an entire weekend making instrumentals for five XLOV track snippets without hearing the originals! Since the album was coming out around Halloween, I gave most of them a spooky twist. Overall, I’m proud of how they turned out.",
+    "published": "2026-10-11"
   },
   {
     "type": "youtube",
     "id": "Osx9m8qw5WM",
     "title": "XLOV (Hyun & Haru) - HIPS (Illumidove Remix)",
-    "note": "Tried a fun Miami bass (well, kinda) take on HIPS! This started as one of the instrumentals from my XLOV highlight medley challenge. After sharing that first version, I finally got around to finishing it as a full remix."
+    "note": "Tried a fun Miami bass (well, kinda) take on HIPS! This started as one of the instrumentals from my XLOV highlight medley challenge. After sharing that first version, I finally got around to finishing it as a full remix.",
+    "published": "2026-08-07"
   },
   {
     "type": "youtube",
     "id": "w5kdshXFYUc",
     "title": "Illumidove - Dub-Dummy",
-    "note": "Here’s an older dubstep attempt I made for a production challenge!"
+    "note": "Here’s an older dubstep attempt I made for a production challenge!",
+    "published": "2026-07-09"
   },
   {
     "type": "youtube",
     "id": "vo5q7d_7uNA",
     "title": "CHEN (EXO) - I Don't Even Mind (Illumidove Remix)",
-    "note": "A short remix of my favorite song from Chen’s Last Scene album, made back in late 2022! I was still figuring out how to mix and master instruments, so the mixing is a little rough in places."
+    "note": "A short remix of my favorite song from Chen’s Last Scene album, made back in late 2022! I was still figuring out how to mix and master instruments, so the mixing is a little rough in places.",
+    "published": "2026-07-06"
   },
   {
     "type": "youtube",
     "id": "FP6aoIGNwDU",
     "title": "Illumidove - CPU",
-    "note": "An original rock instrumental I made for a music competition back in college. It’s a simple piece, but stick around until the end for a twist!"
+    "note": "An original rock instrumental I made for a music competition back in college. It’s a simple piece, but stick around until the end for a twist!",
+    "published": "2026-07-01"
   },
   {
     "type": "youtube",
     "id": "yRPwJDyoVQs",
     "title": "Illumidove - Dark Sea (Frozen II OST Recomposition)",
-    "note": "The first song I produced on my own, back in early 2022! We had just 72 hours to compose a piece for a school event, so I tried recomposing Dark Sea from Frozen II. I didn’t finish the whole thing in time, but I’m proud of what I made."
+    "note": "The first song I produced on my own, back in early 2022! We had just 72 hours to compose a piece for a school event, so I tried recomposing Dark Sea from Frozen II. I didn’t finish the whole thing in time, but I’m proud of what I made.",
+    "published": "2026-05-25"
   },
   {
     "type": "youtube",
     "id": "QS2Q3e6uC1Q",
     "title": "CHANYEOL (EXO) - I'm on your side too (Revamped)",
-    "note": "One of my older college projects! I took one of my favorite Chanyeol songs and added instruments to make it sound fuller."
+    "note": "One of my older college projects! I took one of my favorite Chanyeol songs and added instruments to make it sound fuller.",
+    "published": "2026-05-22"
   },
   {
     "type": "youtube",
     "id": "LTf-Illc0-c",
     "title": "I Remade XLOV's \"I,God\" Highlight Medley Without Hearing It",
-    "note": "I kept seeing this challenge on YouTube and wanted to try it with XLOV! I made instrumentals using only the acapellas, then listened to the originals afterward. Theirs were better haha, but I was happy that I’d captured a similar vibe for most of the tracks!"
+    "note": "I kept seeing this challenge on YouTube and wanted to try it with XLOV! I made instrumentals using only the acapellas, then listened to the originals afterward. Theirs were better haha, but I was happy that I’d captured a similar vibe for most of the tracks!",
+    "published": "2026-05-19"
   },
   {
     "type": "youtube",
     "id": "8niyMsKDXEo",
     "title": "Illumidove - Mystical Ocean",
-    "note": "An original song I made for our XRLive: Under the Sea team project! I took inspiration from Waterfall from Undertale, Harvestella’s main theme, and a little bit of Dion Timmer’s Arcane."
+    "note": "An original song I made for our XRLive: Under the Sea team project! I took inspiration from Waterfall from Undertale, Harvestella’s main theme, and a little bit of Dion Timmer’s Arcane.",
+    "published": "2025-12-02"
   },
   {
     "type": "youtube",
     "id": "flLbu3QOog4",
     "title": "BAEKHYUN (EXO) - Elevator (Illumidove Remix) [Instrumental]",
-    "note": "The instrumental version of my dreampop/rock take on Elevator! And if you’re wondering why one of the elevators in the artwork has a cowboy hat… just cause."
+    "note": "The instrumental version of my dreampop/rock take on Elevator! And if you’re wondering why one of the elevators in the artwork has a cowboy hat… just cause.",
+    "published": "2025-05-22"
   },
   {
     "type": "youtube",
     "id": "HnWhDStoVg4",
     "title": "BAEKHYUN (EXO) - Elevator (Illumidove Remix)",
-    "note": "I have a soft spot for Baekhyun’s brighter songs, so I wanted to try a dreampop/rock take on Elevator for fun! It was nice hearing him return to that brighter sound on the album."
+    "note": "I have a soft spot for Baekhyun’s brighter songs, so I wanted to try a dreampop/rock take on Elevator for fun! It was nice hearing him return to that brighter sound on the album.",
+    "published": "2025-05-22"
   },
   {
     "type": "youtube",
     "id": "eoNdr-9P3PE",
     "title": "What's Up Danger (Spider-Verse) (Illumidove Remake)",
-    "note": "This started as part of a scene re-score for my media composition final. I was proud of it, so I finished the remake for Into the Spider-Verse’s sixth anniversary — a little late, but better late than never! That original scene still gives me chills."
+    "note": "This started as part of a scene re-score for my media composition final. I was proud of it, so I finished the remake for Into the Spider-Verse’s sixth anniversary — a little late, but better late than never! That original scene still gives me chills.",
+    "published": "2024-12-20"
   },
   {
     "type": "youtube",
     "id": "iBb1N8qx750",
     "title": "Baekhyun (EXO) x Porter Robinson x Madeon - Woo, a Shelter (Mashup)",
-    "note": "When I first heard Woo, its chords reminded me of Porter Robinson and Madeon’s Shelter, so I had to try putting them together! Both artists were a huge part of my EDM phase growing up. Making this felt like my childhood and current music tastes meeting."
+    "note": "When I first heard Woo, its chords reminded me of Porter Robinson and Madeon’s Shelter, so I had to try putting them together! Both artists were a huge part of my EDM phase growing up. Making this felt like my childhood and current music tastes meeting.",
+    "published": "2024-12-19"
   },
   {
     "type": "youtube",
     "id": "ctavdGMzwH0",
     "title": "EXO - Sweet Lies (Illumidove Remix)",
-    "note": "Sweet Lies is one of my favorite EXO songs, so I wanted to try a different take on it for fun! I made it a little more upbeat while keeping the eerie, emotional feel I love about the original."
+    "note": "Sweet Lies is one of my favorite EXO songs, so I wanted to try a different take on it for fun! I made it a little more upbeat while keeping the eerie, emotional feel I love about the original.",
+    "published": "2024-12-09"
   },
   {
     "type": "youtube",
     "id": "JCC64BSihFs",
     "title": "EXO - Sweet Lies (Illumidove Remix) [Instrumental]",
-    "note": "Here’s the instrumental version of my Sweet Lies remix! A little more upbeat, with that same eerie, emotional feel from one of my favorite EXO songs."
+    "note": "Here’s the instrumental version of my Sweet Lies remix! A little more upbeat, with that same eerie, emotional feel from one of my favorite EXO songs.",
+    "published": "2024-12-09"
   }
 ];
